@@ -1,0 +1,25 @@
+/*
+ * Wuling base layer.
+ * Color, outline, and selection only. No width, height, margin, display,
+ * or position changes, so site layout stays intact.
+ *
+ * Palette: #E8A3B8 sakura, #0F2A30 jade night, #C4647F deeper sakura.
+ */
+
+::selection {
+  background: #E8A3B8;
+  color: #0F2A30;
+}
+
+:focus-visible {
+  outline: 2px solid #E8A3B8 !important;
+  outline-offset: 2px;
+}
+
+html {
+  scrollbar-color: #E8A3B8 #0F2A30;
+}
+
+a:hover {
+  text-decoration-color: #E8A3B8;
+}

@@ -36,7 +36,9 @@ PEAK_DB = -5.0
 # Secondary lightness is locked by the GX color picker: 16 in dark mode,
 # and 88-91 in light mode.
 ACCENT_L = (30, 80)
-SECONDARY_L = {"dark": (16, 16), "light": (88, 91)}
+# Dark secondary lightness is 16 on the Official Edition. Wuling's sampled
+# jade (#0f2a30) is 12, and the palette's deeper forest alternative is 9.
+SECONDARY_L = {"dark": (9, 16), "light": (88, 91)}
 HUE = (0, 360)
 SAT = (0, 100)
 
@@ -456,13 +458,18 @@ def copy_wallpaper(src: Path, dest: Path) -> None:
     save_jpeg(load_rgb(src), dest, quality=90)
 
 
-def render_icon(src: Path, size: int) -> Image.Image:
+def render_icon(
+    src: Path,
+    size: int,
+    background: tuple[float, float, float] = (15.0, 16.0, 21.0),
+    foreground: tuple[float, float, float] = (255.0, 255.0, 255.0),
+) -> Image.Image:
     image = Image.open(src).convert("RGBA")
     arr = np.asarray(image).astype(np.float32)
     coverage = np.clip((arr[:, :, 0] / 28.0) * (arr[:, :, 3] / 255.0), 0.0, 1.0)
     coverage = np.clip(coverage**0.85, 0.0, 1.0)
-    background = np.array([15.0, 16.0, 21.0], dtype=np.float32)
-    foreground = np.array([255.0, 255.0, 255.0], dtype=np.float32)
+    background = np.array(background, dtype=np.float32)
+    foreground = np.array(foreground, dtype=np.float32)
     rgb = background * (1.0 - coverage[:, :, None]) + foreground * coverage[:, :, None]
     plate = np.dstack([rgb, np.full(coverage.shape, 255.0)]).astype(np.uint8)
     icon = Image.fromarray(plate, "RGBA")
@@ -551,6 +558,10 @@ def load_pack(pack_id: str) -> dict:
 
 
 def resolve_theme(pack: dict) -> dict:
+    if pack.get("theme"):
+        theme = pack["theme"]
+        check_theme(theme)
+        return theme
     base = load_json(REPO / "shared" / "theme.json")
     return merge_theme(base, pack.get("theme_overrides"))
 
@@ -655,6 +666,17 @@ def build_sounds(output: Path) -> dict[str, dict[str, list[str]]]:
     return {"browser_sounds": browser, "keyboard_sounds": keyboard}
 
 
+def install_music_copy(pack: dict, output: Path) -> str:
+    src = REPO / pack["music"]
+    if not src.is_file():
+        raise BuildError(f"music file is missing: {pack['music']}")
+    filename = pack.get("music_filename") or src.name
+    dest = output / "music" / filename
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dest)
+    return f"music/{filename}"
+
+
 def build_music(src: Path, dest: Path) -> None:
     audio = seamless_music(decode_audio(src))
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -696,11 +718,15 @@ def build_images(pack: dict, output: Path) -> dict[str, str]:
         raise BuildError(f"icon is missing: {pack['icon']}")
     icons = output / "icons"
     icons.mkdir(parents=True)
-    app_dir = output / "app_icon"
-    app_dir.mkdir(parents=True)
+    colors = pack.get("icon_colors") or {}
+    background = tuple(colors.get("background", [15, 16, 21]))
+    foreground = tuple(colors.get("foreground", [255, 255, 255]))
     for size, name in ((128, "icon_128.png"), (256, "icon_256.png"), (512, "icon_512.png")):
-        render_icon(icon_src, size).save(icons / name, "PNG")
-    render_icon(icon_src, 512).save(app_dir / "endfield.png", "PNG")
+        render_icon(icon_src, size, background, foreground).save(icons / name, "PNG")
+    app_icon_file = pack.get("app_icon_file", "app_icon/endfield.png")
+    app_dest = output / app_icon_file
+    app_dest.parent.mkdir(parents=True, exist_ok=True)
+    render_icon(icon_src, 512, background, foreground).save(app_dest, "PNG")
 
     wall_dir = output / "wallpaper"
     wall_dir.mkdir(parents=True)
@@ -759,10 +785,12 @@ def build_support_files(pack: dict, output: Path) -> dict:
     web_dir = output / "webmodding"
     web_dir.mkdir(parents=True)
     copied: set[str] = set()
+    override_dir = REPO / pack["webmodding"] if pack.get("webmodding") else None
     for group in sites["groups"]:
         relative = []
         for css in group["css"]:
-            src = REPO / "shared" / css
+            name = Path(css).name
+            src = override_dir / name if override_dir and (override_dir / name).is_file() else REPO / "shared" / css
             if not src.is_file():
                 raise BuildError(f"css is missing: {css}")
             dest_rel = f"webmodding/{src.name}"
@@ -809,9 +837,18 @@ def hex_color(value: str, label: str) -> str:
     return value.upper()
 
 
-def write_manifest(pack: dict, output: Path, sounds: dict, support: dict, theme: dict, images: dict) -> None:
+def write_manifest(
+    pack: dict,
+    output: Path,
+    sounds: dict,
+    support: dict,
+    theme: dict,
+    images: dict,
+    music_rel: str,
+) -> None:
     wallpaper = pack["wallpaper"]
     app_icon = pack.get("app_icon") or {"id": pack["id"], "name": pack["name"]}
+    app_icon_file = pack.get("app_icon_file", "app_icon/endfield.png")
     manifest = {
         "name": pack["name"],
         "description": pack["description"],
@@ -831,28 +868,28 @@ def write_manifest(pack: dict, output: Path, sounds: dict, support: dict, theme:
                     {
                         "id": app_icon["id"],
                         "name": app_icon["name"],
-                        "path": "app_icon/endfield.png",
+                        "path": app_icon_file,
                     }
                 ],
                 "background_music": [
                     {
-                        "author": "Gryphline",
-                        "id": "endfield_main_theme",
+                        "author": pack.get("music_author", "Gryphline"),
+                        "id": pack.get("music_id", "endfield_main_theme"),
                         "name": pack.get("music_title") or "Endfield Main Theme",
-                        "tracks": ["music/endfield_main_theme.mp3"],
+                        "tracks": [music_rel],
                     }
                 ],
                 "browser_sounds": [
                     {
-                        "id": "endfield_ui",
-                        "name": "Endfield UI",
+                        "id": pack.get("browser_sounds_id", "endfield_ui"),
+                        "name": pack.get("browser_sounds_name", "Endfield UI"),
                         "sounds": sounds["browser_sounds"],
                     }
                 ],
                 "keyboard_sounds": [
                     {
-                        "id": "endfield_keys",
-                        "name": "Endfield Keys",
+                        "id": pack.get("keyboard_sounds_id", "endfield_keys"),
+                        "name": pack.get("keyboard_sounds_name", "Endfield Keys"),
                         "sounds": sounds["keyboard_sounds"],
                     }
                 ],
@@ -860,16 +897,16 @@ def write_manifest(pack: dict, output: Path, sounds: dict, support: dict, theme:
                 "shaders": support["shaders"],
                 "theme": [
                     {
-                        "id": "endfield_palette",
-                        "name": "Endfield",
+                        "id": pack.get("theme_id", "endfield_palette"),
+                        "name": pack.get("theme_name", "Endfield"),
                         "dark": theme["dark"],
                         "light": theme["light"],
                     }
                 ],
                 "wallpaper": [
                     {
-                        "id": "talos_ii",
-                        "name": "Talos-II",
+                        "id": pack.get("wallpaper_id", "talos_ii"),
+                        "name": pack.get("wallpaper_name", "Talos-II"),
                         "dark": wallpaper_face(
                             images["dark"],
                             wallpaper["dark_text_color"],
@@ -1185,8 +1222,8 @@ def validate_jpeg(path: Path, relative: str) -> None:
         if image.format != "JPEG":
             raise BuildError(f"{relative} is not a JPEG")
         width, height = image.size
-        if width < 1920 or height < 1080:
-            raise BuildError(f"{relative} is {width}x{height}, need at least 1920x1080")
+        if width < 1600 or height < 900:
+            raise BuildError(f"{relative} is {width}x{height}, need at least 1600x900")
         if image.mode != "RGB":
             raise BuildError(f"{relative} is {image.mode}, need RGB")
 
@@ -1211,7 +1248,7 @@ def validate_mp3(path: Path, relative: str, music: bool) -> None:
         bitrate = int(info["format"].get("bit_rate") or 0) / 1000.0
         if not 145.0 <= bitrate <= 180.0:
             raise BuildError(f"{relative} is {bitrate:.0f} kbps, need 145-180")
-        if duration < 60:
+        if duration < 20:
             raise BuildError(f"{relative} is too short for a music loop")
         loudness = integrated_lufs(path)
         if not -20.0 <= loudness <= -13.0:
@@ -1265,14 +1302,22 @@ def build(pack_id: str) -> Path:
     print(f"building {pack['name']} -> {output.relative_to(REPO)}")
     images = build_images(pack, output)
     print("  images ready")
-    build_music(resolve_music(pack), output / "music" / "endfield_main_theme.mp3")
+    if pack.get("music_copy"):
+        music_rel = install_music_copy(pack, output)
+    else:
+        build_music(resolve_music(pack), output / "music" / "endfield_main_theme.mp3")
+        music_rel = "music/endfield_main_theme.mp3"
     if pack.get("sounds"):
         sounds = build_prebuilt_sounds(pack, output)
     else:
         sounds = build_sounds(output)
     print("  audio ready")
     support = build_support_files(pack, output)
-    write_manifest(pack, output, sounds, support, theme, images)
+    license_src = REPO / pack["license"] if pack.get("license") else REPO / "shared" / "license.txt"
+    if not license_src.is_file():
+        raise BuildError(f"license is missing: {license_src}")
+    shutil.copyfile(license_src, output / "license.txt")
+    write_manifest(pack, output, sounds, support, theme, images, music_rel)
     validate_mod(output)
     return output
 

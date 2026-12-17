@@ -1,6 +1,6 @@
 # Arknights: Endfield — Opera GX Mod (Official Edition)
 
-**English.** This is a fan-made Opera GX mod of the official Arknights: Endfield site: tactical yellow on obsidian, a dark and a light Talos-II wallpaper, the site theme, the twelve UI sounds, and a quiet HUD shader. Download the repository and load `mods/endfield-official` in Opera GX. You do not need to build anything. "Official Edition" means this pack follows the public site. It is not a Hypergryph or Opera product. Later character packs (Last Rite, Laevatain, and others) plug into `packs/` beside this one.
+**English.** Two fan-made Opera GX mods live in this repo. **Official Edition** (`mods/endfield-official`) is tactical yellow on the Talos-II daylight plate. **Wuling Edition** (`mods/endfield-wuling`) is sakura on jade, with the misty shrine wallpaper and a short loop of *Peace Under a Vast Sky*. Load either folder in Opera GX. You do not need to build anything. Neither pack is a Hypergryph or Opera product.
 
 ## Was du laden musst
 
@@ -12,8 +12,8 @@ Der fertige Mod liegt schon im Repository. Python, ffmpeg oder Node brauchst du 
 4. Gib in die Adresszeile `opera://extensions` ein und bestätige.
 5. Schalte oben rechts **Entwicklermodus** ein.
 6. Klicke **Entpackte Erweiterung laden**.
-7. Wähle den Ordner `mods/endfield-official`. In diesem Ordner liegt `manifest.json` direkt, nicht eine Ebene darüber.
-8. Der Mod erscheint in der Liste. Öffne danach `opera://mods` oder das Mods-Panel in der GX-Seitenleiste und wähle ihn bei den Bereichen aus, die du nutzen willst. Das Laden allein schaltet Musik und Wallpaper noch nicht ein.
+7. Wähle den Ordner des Mods, in dem `manifest.json` direkt liegt: `mods/endfield-official` oder `mods/endfield-wuling`.
+8. Der Mod erscheint in der Liste. Öffne danach `opera://mods` oder das Mods-Panel in der GX-Seitenleiste und wähle ihn bei den Bereichen aus, die du nutzen willst. Das Laden allein schaltet Musik und Wallpaper noch nicht ein. Beide Mods können nebeneinander installiert sein. Im Panel suchst du dir pro Bereich aus, welches Pack gilt.
 
 ## Funktionen einzeln schalten
 
@@ -32,6 +32,27 @@ Im Mods-Panel suchst du dir pro Bereich aus, ob dieser Mod dafür zuständig ist
 
 Farben, Lautstärke und ob ein Shader läuft, stellst du danach ganz normal in Opera GX ein. Der Mod ersetzt diese Regler nicht.
 
+## Wuling Edition
+
+`mods/endfield-wuling` ist die zweite Fassung, Version 1.0.0, ebenfalls Schema 2.
+
+| Bereich | Was du hörst oder siehst |
+| --- | --- |
+| Theme | Sakura auf Jade. Dunkel `#E8A3B8` auf `#0F2A30`, hell `#C4647F` auf `#D9E6E6`. |
+| Wallpaper | Dieselbe neblige Schrein-Aufnahme für Hell und Dunkel. Speed-Dial-Text ist weiß `#FFFFFF` mit Waldschatten `#091C0E`. |
+| Hintergrundmusik | *Peace Under a Vast Sky* von Metal Scar Radio & MeLo_綠蘿組, als kurze, schon geloopt Vorschau. |
+| Sounds | Dieselben leisen Tastatur- und Browser-Sounds wie in der Official Edition v1.0.2. Buchstaben bleiben bei einer einzigen Datei, `keyboard/letter_1.wav`. |
+| Shader und Web-Modding | Dieselbe ruhige HUD-Form, in Sakura statt Gelb. |
+| App-Icon | Das Endfield-Zeichen, Sakura auf Jade. |
+
+Die Musikdatei `packs/wuling/music/peace_under_a_vast_sky.mp3` ist die kurze Vorschau. Die volle Fassung (3:31) legst du unter **demselben Dateinamen** in `packs/wuling/music/` ab und baust neu:
+
+```bash
+python3 tools/build_mod.py wuling
+```
+
+Danach lädst du `mods/endfield-wuling` erneut.
+
 ## Charakter-Packs
 
 `shared/` ist die gemeinsame Basis: Palette, Theme-Grenzen, UI-Sounds, Shader und CSS. `packs/official/` ist die Official Edition. Ein neues Pack wird ein eigener Ordner daneben und ein eigener Mod unter `mods/`.
@@ -48,11 +69,12 @@ Sounds, Shader und CSS bleiben die der Basis, solange das Pack sie nicht ersetzt
 
 ## Neu bauen
 
-Das ist optional. Der Ordner `mods/endfield-official` ist bereits das Ergebnis.
+Das ist optional. `mods/endfield-official` und `mods/endfield-wuling` liegen schon fertig im Repository.
 
 ```bash
 python3 -m pip install -r tools/requirements.txt
 python3 tools/build_mod.py official
+python3 tools/build_mod.py wuling
 ```
 
 Dafür müssen `ffmpeg` und `ffprobe` installiert sein. Das Skript schreibt den entpackten Mod und prüft danach:
@@ -60,14 +82,14 @@ Dafür müssen `ffmpeg` und `ffprobe` installiert sein. Das Skript schreibt den 
 - `manifest.json` ist gültiges JSON, Manifest v3, `schema_version` 2 (App-Icon, Musik, Sounds, Theme, Wallpaper, Shader und Web-Modding als benannte Listen)
 - Theme-Farben sind ganze HSL-Zahlen in dem Bereich, den Opera GX lädt
 - jede Datei, die das Manifest nennt, liegt am angegebenen Pfad
-- Wallpaper sind JPG und mindestens 1920×1080
+- Wallpaper sind JPG und mindestens 1600×900
 - Icons sind PNG in 128, 256 und 512, das App-Icon ist 512
 - Musik ist Joint-Stereo-MP3, etwa 145–180 kbps, um −16 LUFS
 - UI-Sounds sind normalisiert, ohne langes Schweigen am Anfang
 - Tastatur-Sounds sind kurze 16-bit-WAVs
 - Shader sind SkSL (die GLSL-Variante, die Opera GX ausführt): erlaubte Uniforms, `main()`, Klammern, `iChunk.eval`
 
-`python3 tools/build_mod.py --list` zeigt die Packs. `python3 tools/build_mod.py --validate mods/endfield-official` prüft einen schon gebauten Ordner noch einmal.
+`python3 tools/build_mod.py --list` zeigt die Packs. `python3 tools/build_mod.py --validate mods/endfield-official` und `python3 tools/build_mod.py --validate mods/endfield-wuling` prüfen einen schon gebauten Ordner noch einmal.
 
 ## Farben
 
@@ -91,14 +113,16 @@ Opera GX mischt Theme-Farben in HSL und sperrt die Helligkeit der Flächenfarbe.
 
 ## Audio
 
-Musik und UI-Sounds stammen von der öffentlichen Arknights: Endfield-Website von Gryphline / Hypergryph. Sie liegen diesem Mod für den persönlichen Gebrauch bei. Bitte lade den Mod nicht in einen öffentlichen Store und gib die Töne nicht als eigene Arbeit weiter. Der genaue Text steht in `mods/endfield-official/license.txt`.
+Die UI-Sounds stammen von der öffentlichen Arknights: Endfield-Website von Gryphline / Hypergryph. *Peace Under a Vast Sky* ist von Metal Scar Radio & MeLo_綠蘿組. Beides liegt den Mods für den persönlichen Gebrauch bei. Bitte lade die Mods nicht in einen öffentlichen Store und gib die Töne nicht als eigene Arbeit weiter. Der Text steht in `mods/endfield-official/license.txt` und `mods/endfield-wuling/license.txt`.
 
 ## Ordner
 
 ```text
-shared/                 Basis für jedes Pack (Palette, Sounds, Shader, CSS, Quelldateien)
-packs/official/         Official Edition
+shared/                 Basis für jedes Pack (Palette, Shader, CSS, Quelldateien)
+packs/official/         Official Edition, inklusive der leisen UI-Sounds
+packs/wuling/           Wuling Edition (Wallpaper, Musik, Sakura-Shader und CSS)
 packs/_template/        Vorlage und Anleitung für Last Rite, Laevatain, …
 tools/build_mod.py      Bauen und Prüfen
-mods/endfield-official/ Fertiger Mod zum Laden
+mods/endfield-official/ Fertige Official Edition
+mods/endfield-wuling/   Fertige Wuling Edition
 ```

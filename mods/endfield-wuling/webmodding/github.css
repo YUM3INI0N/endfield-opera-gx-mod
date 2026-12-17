@@ -1,0 +1,17 @@
+/*
+ * GitHub. Sakura inset edge under the header. The shadow does not change layout.
+ */
+
+.Header {
+  box-shadow: inset 0 -2px 0 #E8A3B8;
+}
+
+a:hover {
+  text-decoration-color: #E8A3B8;
+}
+
+.btn-primary:focus,
+.btn:focus-visible {
+  outline: 2px solid #E8A3B8 !important;
+  outline-offset: 2px;
+}

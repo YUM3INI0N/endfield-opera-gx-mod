@@ -1,0 +1,89 @@
+{
+  "id": "wuling",
+  "status": "ready",
+  "name": "Arknights: Endfield — Wuling Edition",
+  "description": "Fan-made Opera GX mod for Wuling. Sakura on jade teal, the misty shrine wallpaper, Peace Under a Vast Sky, and the mild Endfield UI sounds. Personal use.",
+  "developer": "Endfield GX",
+  "version": "1.0.0",
+  "output": "mods/endfield-wuling",
+  "license": "packs/wuling/license.txt",
+  "icon": "shared/source/endfield_gx_icon.png",
+  "icon_colors": {
+    "background": [15, 42, 48],
+    "foreground": [232, 163, 184]
+  },
+  "app_icon_file": "app_icon/wuling.png",
+  "app_icon": {
+    "id": "endfield_wuling",
+    "name": "Wuling"
+  },
+  "music": "packs/wuling/music/peace_under_a_vast_sky.mp3",
+  "music_copy": true,
+  "music_filename": "peace_under_a_vast_sky.mp3",
+  "music_id": "peace_under_a_vast_sky",
+  "music_title": "Peace Under a Vast Sky",
+  "music_author": "Metal Scar Radio & MeLo_綠蘿組",
+  "theme": {
+    "dark": {
+      "gx_accent": { "h": 342, "s": 60, "l": 77 },
+      "gx_secondary_base": { "h": 191, "s": 52, "l": 12 }
+    },
+    "light": {
+      "gx_accent": { "h": 343, "s": 45, "l": 58 },
+      "gx_secondary_base": { "h": 180, "s": 21, "l": 88 }
+    }
+  },
+  "theme_id": "wuling_palette",
+  "theme_name": "Wuling",
+  "wallpaper": {
+    "image": "packs/wuling/wallpaper/wallpaper_wuling.jpg",
+    "dark_text_color": "#FFFFFF",
+    "dark_text_shadow": "#091C0E",
+    "light_text_color": "#FFFFFF",
+    "light_text_shadow": "#091C0E"
+  },
+  "wallpaper_id": "wuling",
+  "wallpaper_name": "Wuling",
+  "sounds": {
+    "root": "packs/official",
+    "browser": {
+      "CLICK": ["sound/click.mp3"],
+      "HOVER": ["sound/hover.mp3"],
+      "HOVER_UP": ["sound/hover.mp3"],
+      "IMPORTANT_CLICK": ["sound/important_click.mp3"],
+      "SWITCH_TOGGLE": ["sound/switch.mp3"],
+      "TAB_CLOSE": ["sound/close_tab.mp3"],
+      "TAB_INSERT": ["sound/new_tab.mp3"],
+      "TAB_SLASH": ["sound/tab_slash.mp3"],
+      "FEATURE_SWITCH_ON": ["sound/feature_switch_on.mp3"],
+      "FEATURE_SWITCH_OFF": ["sound/feature_switch_off.mp3"],
+      "LEVEL_UPGRADE": ["sound/level_upgrade.mp3"],
+      "LIMITER_ON": ["sound/limiter_on.mp3"],
+      "LIMITER_OFF": ["sound/limiter_off.mp3"]
+    },
+    "keyboard": {
+      "TYPING_LETTER": ["keyboard/letter_1.wav"],
+      "TYPING_BACKSPACE": ["keyboard/backspace.wav"],
+      "TYPING_SPACE": ["keyboard/space.wav"],
+      "TYPING_ENTER": ["keyboard/enter.wav"]
+    }
+  },
+  "browser_sounds_id": "wuling_ui",
+  "browser_sounds_name": "Wuling UI",
+  "keyboard_sounds_id": "wuling_keys",
+  "keyboard_sounds_name": "Wuling Keys",
+  "webmodding": "packs/wuling/webmodding",
+  "shaders": [
+    {
+      "id": "wuling_hud",
+      "name": "Wuling HUD",
+      "path": "packs/wuling/shaders/wuling_hud.txt",
+      "animation": { "duration": 10, "steps": 20 }
+    },
+    {
+      "id": "wuling_visor",
+      "name": "Wuling Visor",
+      "path": "packs/wuling/shaders/wuling_visor.txt"
+    }
+  ]
+}
