@@ -1,0 +1,34 @@
+{
+  "name": "Laevatain Crimson Obsidian",
+  "dark": {
+    "gx_accent": {
+      "h": 354,
+      "s": 68,
+      "l": 50,
+      "hex": "#D62839"
+    },
+    "gx_secondary_base": {
+      "h": 349,
+      "s": 44,
+      "l": 5,
+      "hex": "#120709"
+    },
+    "surface_hex": "#1B0B0E",
+    "border_hex": "#911C28",
+    "text_hex": "#F2EAEC"
+  },
+  "light": {
+    "gx_accent": {
+      "h": 354,
+      "s": 68,
+      "l": 44,
+      "hex": "#BC2332"
+    },
+    "gx_secondary_base": {
+      "h": 350,
+      "s": 28,
+      "l": 92,
+      "hex": "#F1E5E7"
+    }
+  }
+}

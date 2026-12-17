@@ -1,0 +1,14 @@
+Arknights: Endfield — Laevatain Edition
+Fan-made personal project. Not an official Hypergryph, Gryphline, or Opera product.
+
+The UI sounds are the same mild set as the Official Edition and come from the
+public Arknights: Endfield website for personal use. Arknights, Endfield, and
+the related names and marks belong to Hypergryph and Gryphline.
+
+Blurring is Laevatain's Character EP by Metal Scar Radio, Naylon, and
+chengcheng. The file in this pack is a short smooth-looped preview. Replace
+packs/laevatain/music/blurring.mp3 with the full 3:21 track when you have it,
+then rebuild. Keep the music for your own Opera GX profile.
+
+Do not upload this mod to a public store, and do not redistribute the audio
+or artwork as your own.

@@ -1,0 +1,36 @@
+// Laevatain crimson visor
+// Still version of the Laevatain HUD. Scanlines, brackets, and vignette only.
+
+uniform shader iChunk;
+uniform float2 iChunkSize;
+uniform float2 iChunkOffset;
+uniform float2 iContentSize;
+
+vec4 main(vec2 xy) {
+    vec4 color = iChunk.eval(xy);
+
+    float2 size = max(iContentSize, float2(1.0, 1.0));
+    float2 content = xy + iChunkOffset;
+    float2 uv = content / size;
+
+    float scan = 0.992 + 0.008 * sin(content.y * 3.14159265);
+
+    float2 centered = uv - float2(0.5, 0.5);
+    centered.x = centered.x * (size.x / size.y);
+    float radius = length(centered);
+    float vignette = smoothstep(0.78, 1.45, radius);
+
+    float2 pixel = float2(1.0, 1.0) / size;
+    float2 corner = min(uv, float2(1.0, 1.0) - uv);
+    float arm = 0.042;
+    float vertical = step(corner.x, pixel.x * 1.5) * step(corner.y, arm);
+    float horizontal = step(corner.y, pixel.y * 1.5) * step(corner.x, arm);
+    float bracket = clamp(vertical + horizontal, 0.0, 1.0);
+
+    vec3 crimson = vec3(0.8392, 0.1569, 0.2235);
+    vec3 rgb = color.rgb * scan;
+    rgb = mix(rgb, rgb * vec3(0.62), clamp(vignette, 0.0, 1.0) * 0.38);
+    rgb = mix(rgb, crimson, bracket * 0.55);
+
+    return vec4(rgb, color.a);
+}

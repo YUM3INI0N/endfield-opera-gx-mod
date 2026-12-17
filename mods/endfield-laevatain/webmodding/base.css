@@ -1,0 +1,25 @@
+/*
+ * Laevatain base layer.
+ * Color, outline, and selection only. No width, height, margin, display,
+ * or position changes, so site layout stays intact.
+ *
+ * Palette: #D62839 crimson, #120709 almost-black red, #BC2332 deeper crimson.
+ */
+
+::selection {
+  background: #D62839;
+  color: #120709;
+}
+
+:focus-visible {
+  outline: 2px solid #D62839 !important;
+  outline-offset: 2px;
+}
+
+html {
+  scrollbar-color: #D62839 #120709;
+}
+
+a:hover {
+  text-decoration-color: #D62839;
+}

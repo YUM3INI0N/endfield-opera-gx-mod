@@ -1,0 +1,7 @@
+/*
+ * Discord. Crimson hover underline. No panel widths or display changes.
+ */
+
+a:hover {
+  text-decoration-color: #D62839;
+}

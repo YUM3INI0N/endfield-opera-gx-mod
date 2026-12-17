@@ -1,0 +1,89 @@
+{
+  "id": "laevatain",
+  "status": "ready",
+  "name": "Arknights: Endfield — Laevatain Edition",
+  "description": "Fan-made Opera GX mod for Laevatain. Crimson on almost-black red, the flame wallpaper, Blurring, and the mild Endfield UI sounds. Personal use.",
+  "developer": "Endfield GX",
+  "version": "1.0.0",
+  "output": "mods/endfield-laevatain",
+  "license": "packs/laevatain/license.txt",
+  "icon": "shared/source/endfield_gx_icon.png",
+  "icon_colors": {
+    "background": [18, 7, 9],
+    "foreground": [214, 40, 57]
+  },
+  "app_icon_file": "app_icon/laevatain.png",
+  "app_icon": {
+    "id": "endfield_laevatain",
+    "name": "Laevatain"
+  },
+  "music": "packs/laevatain/music/blurring.mp3",
+  "music_copy": true,
+  "music_filename": "blurring.mp3",
+  "music_id": "blurring",
+  "music_title": "Blurring",
+  "music_author": "Metal Scar Radio, Naylon, chengcheng",
+  "theme": {
+    "dark": {
+      "gx_accent": { "h": 354, "s": 68, "l": 50 },
+      "gx_secondary_base": { "h": 349, "s": 44, "l": 5 }
+    },
+    "light": {
+      "gx_accent": { "h": 354, "s": 68, "l": 44 },
+      "gx_secondary_base": { "h": 350, "s": 28, "l": 92 }
+    }
+  },
+  "theme_id": "laevatain_palette",
+  "theme_name": "Laevatain",
+  "wallpaper": {
+    "image": "packs/laevatain/wallpaper/wallpaper_laevatain.jpg",
+    "dark_text_color": "#FFFFFF",
+    "dark_text_shadow": "#120709",
+    "light_text_color": "#FFFFFF",
+    "light_text_shadow": "#120709"
+  },
+  "wallpaper_id": "laevatain",
+  "wallpaper_name": "Laevatain",
+  "sounds": {
+    "root": "packs/official",
+    "browser": {
+      "CLICK": ["sound/click.mp3"],
+      "HOVER": ["sound/hover.mp3"],
+      "HOVER_UP": ["sound/hover.mp3"],
+      "IMPORTANT_CLICK": ["sound/important_click.mp3"],
+      "SWITCH_TOGGLE": ["sound/switch.mp3"],
+      "TAB_CLOSE": ["sound/close_tab.mp3"],
+      "TAB_INSERT": ["sound/new_tab.mp3"],
+      "TAB_SLASH": ["sound/tab_slash.mp3"],
+      "FEATURE_SWITCH_ON": ["sound/feature_switch_on.mp3"],
+      "FEATURE_SWITCH_OFF": ["sound/feature_switch_off.mp3"],
+      "LEVEL_UPGRADE": ["sound/level_upgrade.mp3"],
+      "LIMITER_ON": ["sound/limiter_on.mp3"],
+      "LIMITER_OFF": ["sound/limiter_off.mp3"]
+    },
+    "keyboard": {
+      "TYPING_LETTER": ["keyboard/letter_1.wav"],
+      "TYPING_BACKSPACE": ["keyboard/backspace.wav"],
+      "TYPING_SPACE": ["keyboard/space.wav"],
+      "TYPING_ENTER": ["keyboard/enter.wav"]
+    }
+  },
+  "browser_sounds_id": "laevatain_ui",
+  "browser_sounds_name": "Laevatain UI",
+  "keyboard_sounds_id": "laevatain_keys",
+  "keyboard_sounds_name": "Laevatain Keys",
+  "webmodding": "packs/laevatain/webmodding",
+  "shaders": [
+    {
+      "id": "laevatain_hud",
+      "name": "Laevatain HUD",
+      "path": "packs/laevatain/shaders/laevatain_hud.txt",
+      "animation": { "duration": 10, "steps": 20 }
+    },
+    {
+      "id": "laevatain_visor",
+      "name": "Laevatain Visor",
+      "path": "packs/laevatain/shaders/laevatain_visor.txt"
+    }
+  ]
+}
