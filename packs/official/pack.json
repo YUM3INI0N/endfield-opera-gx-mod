@@ -1,0 +1,35 @@
+{
+  "id": "official",
+  "status": "ready",
+  "name": "Arknights: Endfield — Official Edition",
+  "description": "Fan-made Opera GX mod of the official Arknights: Endfield site. Tactical yellow on obsidian, Talos-II wallpapers, site UI sounds, and the main theme. Personal use.",
+  "developer": "Endfield GX",
+  "version": "1.0.0",
+  "output": "mods/endfield-official",
+  "icon": "shared/source/endfield_gx_icon.png",
+  "music": "shared/source/audio/bgm.mp3",
+  "music_title": "Endfield Main Theme",
+  "wallpaper": {
+    "dark": "shared/source/endfield_wallpaper_1920x1080.jpg",
+    "light": "derive",
+    "dark_text_color": "#FFFFFF",
+    "dark_text_shadow": "#0F1015",
+    "light_text_color": "#131419",
+    "light_text_shadow": "#FFFFFF"
+  },
+  "shaders": [
+    {
+      "name": "Tactical HUD",
+      "path": "shared/shaders/tactical_hud.txt",
+      "animation": { "duration": 10, "steps": 20 }
+    },
+    {
+      "name": "Tactical Visor",
+      "path": "shared/shaders/tactical_visor.txt"
+    }
+  ],
+  "app_icon": {
+    "id": "endfield_official",
+    "name": "Endfield"
+  }
+}

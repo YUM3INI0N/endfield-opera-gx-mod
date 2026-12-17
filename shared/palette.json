@@ -1,0 +1,22 @@
+{
+  "name": "Arknights: Endfield official site palette",
+  "source": "Official Endfield site colors from the approved Opera GX mockup.",
+  "colors": {
+    "tactical_yellow": "#FFFA00",
+    "logo_yellow": "#FFFF21",
+    "lore_dark": "#131419",
+    "obsidian": "#0F1015",
+    "charcoal": "#191919",
+    "panel": "#1F1F22",
+    "steel_border": "#35373C",
+    "white": "#FFFFFF",
+    "silver": "#B2B2B2",
+    "signal_green": "#00FFA2",
+    "magenta": "#FF1AAC"
+  },
+  "opera_gx_notes": {
+    "accent": "Hue 0-360, saturation 0-100, lightness kept in the 30-80 band Opera GX mods actually load. Tactical yellow #FFFA00 is hsl(59, 100%, 50%).",
+    "secondary_dark": "Opera GX locks dark secondary lightness at 16. Hue and saturation carry the obsidian / lore blue-black, because #131419 itself is darker than the picker allows.",
+    "secondary_light": "Opera GX locks light secondary lightness near 91 (known-good mods also use 88-91). Low saturation keeps it an industrial light grey."
+  }
+}

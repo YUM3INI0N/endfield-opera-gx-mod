@@ -1,0 +1,14 @@
+/*
+ * X / Twitter. The compose control gets a tactical-yellow inset edge.
+ * Box-shadow does not push the timeline.
+ */
+
+[data-testid="SideNav_NewTweet_Button"],
+a[href="/compose/post"],
+a[href="/compose/tweet"] {
+  box-shadow: inset 0 0 0 1px #FFFA00;
+}
+
+a:hover {
+  text-decoration-color: #FFFA00;
+}

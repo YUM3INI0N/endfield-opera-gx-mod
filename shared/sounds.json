@@ -1,0 +1,139 @@
+{
+  "browser": [
+    {
+      "slot": "CLICK",
+      "source": "01_common_click.mp3",
+      "max_seconds": 0.2,
+      "filename": "click.mp3",
+      "note": "Short common UI click."
+    },
+    {
+      "slot": "HOVER",
+      "source": "03_arrow_click.mp3",
+      "max_seconds": 0.09,
+      "filename": "hover.mp3",
+      "note": "Shortest tick, so hover stays out of the way."
+    },
+    {
+      "slot": "HOVER_UP",
+      "source": "02_menu_click.mp3",
+      "max_seconds": 0.14,
+      "filename": "hover_up.mp3",
+      "note": "Menu click, a touch rounder than hover."
+    },
+    {
+      "slot": "IMPORTANT_CLICK",
+      "source": "06_reserve_click.mp3",
+      "max_seconds": 0.28,
+      "filename": "important_click.mp3",
+      "note": "Reserve click: a clearer confirmation."
+    },
+    {
+      "slot": "SWITCH_TOGGLE",
+      "source": "05_news_cate_click.mp3",
+      "max_seconds": 0.18,
+      "filename": "switch_toggle.mp3",
+      "note": "Category switch tick."
+    },
+    {
+      "slot": "TAB_CLOSE",
+      "source": "04_close_click.mp3",
+      "max_seconds": 0.18,
+      "filename": "tab_close.mp3",
+      "note": "Close click."
+    },
+    {
+      "slot": "TAB_INSERT",
+      "source": "08_char_list_enter.mp3",
+      "window": [0.0, 0.62],
+      "max_seconds": 0.55,
+      "filename": "tab_insert.mp3",
+      "note": "Character-list enter transition for a new tab."
+    },
+    {
+      "slot": "TAB_SLASH",
+      "source": "07_char_click.mp3",
+      "max_seconds": 0.16,
+      "filename": "tab_slash.mp3",
+      "note": "Soft character click for moving across tabs."
+    },
+    {
+      "slot": "FEATURE_SWITCH_ON",
+      "source": "10_home_enter.mp3",
+      "window": [0.0, 1.05],
+      "max_seconds": 0.95,
+      "filename": "feature_switch_on.mp3",
+      "note": "Home enter: opening a feature."
+    },
+    {
+      "slot": "FEATURE_SWITCH_OFF",
+      "source": "09_char_detail_enter.mp3",
+      "window": [0.0, 0.7],
+      "max_seconds": 0.62,
+      "filename": "feature_switch_off.mp3",
+      "note": "Detail-enter attack, shorter than the level-up sting."
+    },
+    {
+      "slot": "LEVEL_UPGRADE",
+      "source": "11_enter_click.mp3",
+      "window": [0.58, 2.2],
+      "max_seconds": 1.55,
+      "filename": "level_upgrade.mp3",
+      "note": "Enter stinger trimmed to the opening hit. The full 8s file is too long for a browser event."
+    },
+    {
+      "slot": "LIMITER_ON",
+      "source": "12_model.mp3",
+      "window": [0.0, 1.35],
+      "max_seconds": 1.25,
+      "filename": "limiter_on.mp3",
+      "note": "Model-viewer stinger for the limiter engaging."
+    },
+    {
+      "slot": "LIMITER_OFF",
+      "source": "12_model.mp3",
+      "window": [0.0, 0.55],
+      "max_seconds": 0.48,
+      "filename": "limiter_off.mp3",
+      "note": "Same stinger, cut short so switching the limiter off answers quickly."
+    }
+  ],
+  "keyboard": [
+    {
+      "slot": "TYPING_LETTER",
+      "source": "03_arrow_click.mp3",
+      "max_seconds": 0.08,
+      "filename": "letter_1.wav"
+    },
+    {
+      "slot": "TYPING_LETTER",
+      "source": "01_common_click.mp3",
+      "max_seconds": 0.1,
+      "filename": "letter_2.wav"
+    },
+    {
+      "slot": "TYPING_LETTER",
+      "source": "02_menu_click.mp3",
+      "max_seconds": 0.1,
+      "filename": "letter_3.wav"
+    },
+    {
+      "slot": "TYPING_BACKSPACE",
+      "source": "04_close_click.mp3",
+      "max_seconds": 0.12,
+      "filename": "backspace.wav"
+    },
+    {
+      "slot": "TYPING_SPACE",
+      "source": "07_char_click.mp3",
+      "max_seconds": 0.11,
+      "filename": "space.wav"
+    },
+    {
+      "slot": "TYPING_ENTER",
+      "source": "06_reserve_click.mp3",
+      "max_seconds": 0.2,
+      "filename": "enter.wav"
+    }
+  ]
+}

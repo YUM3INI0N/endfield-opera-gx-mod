@@ -1,0 +1,19 @@
+/*
+ * YouTube. The progress bar picks up tactical yellow.
+ * Heights and positions are left untouched.
+ */
+
+.ytp-play-progress,
+.ytp-swatch-background-color {
+  background-color: #FFFA00 !important;
+}
+
+.ytp-scrubber-button {
+  background-color: #FFFA00 !important;
+}
+
+ytd-searchbox input:focus,
+input#search:focus {
+  outline: 2px solid #FFFA00 !important;
+  outline-offset: 1px;
+}

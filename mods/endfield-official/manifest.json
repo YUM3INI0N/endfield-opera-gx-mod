@@ -1,0 +1,195 @@
+{
+  "name": "Arknights: Endfield — Official Edition",
+  "description": "Fan-made Opera GX mod of the official Arknights: Endfield site. Tactical yellow on obsidian, Talos-II wallpapers, site UI sounds, and the main theme. Personal use.",
+  "developer": {
+    "name": "Endfield GX"
+  },
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "icons": {
+    "128": "icons/icon_128.png",
+    "256": "icons/icon_256.png",
+    "512": "icons/icon_512.png"
+  },
+  "mod": {
+    "license": "license.txt",
+    "schema_version": 1,
+    "payload": {
+      "background_music": [
+        "music/endfield_main_theme.mp3"
+      ],
+      "browser_sounds": {
+        "CLICK": [
+          "sound/click.mp3"
+        ],
+        "FEATURE_SWITCH_OFF": [
+          "sound/feature_switch_off.mp3"
+        ],
+        "FEATURE_SWITCH_ON": [
+          "sound/feature_switch_on.mp3"
+        ],
+        "HOVER": [
+          "sound/hover.mp3"
+        ],
+        "HOVER_UP": [
+          "sound/hover_up.mp3"
+        ],
+        "IMPORTANT_CLICK": [
+          "sound/important_click.mp3"
+        ],
+        "LEVEL_UPGRADE": [
+          "sound/level_upgrade.mp3"
+        ],
+        "LIMITER_OFF": [
+          "sound/limiter_off.mp3"
+        ],
+        "LIMITER_ON": [
+          "sound/limiter_on.mp3"
+        ],
+        "SWITCH_TOGGLE": [
+          "sound/switch_toggle.mp3"
+        ],
+        "TAB_CLOSE": [
+          "sound/tab_close.mp3"
+        ],
+        "TAB_INSERT": [
+          "sound/tab_insert.mp3"
+        ],
+        "TAB_SLASH": [
+          "sound/tab_slash.mp3"
+        ]
+      },
+      "keyboard_sounds": {
+        "TYPING_BACKSPACE": [
+          "keyboard/backspace.wav"
+        ],
+        "TYPING_ENTER": [
+          "keyboard/enter.wav"
+        ],
+        "TYPING_LETTER": [
+          "keyboard/letter_1.wav",
+          "keyboard/letter_2.wav",
+          "keyboard/letter_3.wav"
+        ],
+        "TYPING_SPACE": [
+          "keyboard/space.wav"
+        ]
+      },
+      "page_styles": [
+        {
+          "css": [
+            "webmodding/base.css",
+            "webmodding/google.css"
+          ],
+          "matches": [
+            "https://www.google.com/*",
+            "https://google.com/*",
+            "https://www.google.de/*",
+            "https://google.de/*"
+          ]
+        },
+        {
+          "css": [
+            "webmodding/base.css",
+            "webmodding/youtube.css"
+          ],
+          "matches": [
+            "https://www.youtube.com/*",
+            "https://youtube.com/*",
+            "https://m.youtube.com/*"
+          ]
+        },
+        {
+          "css": [
+            "webmodding/base.css",
+            "webmodding/github.css"
+          ],
+          "matches": [
+            "https://github.com/*",
+            "https://www.github.com/*"
+          ]
+        },
+        {
+          "css": [
+            "webmodding/base.css",
+            "webmodding/discord.css"
+          ],
+          "matches": [
+            "https://discord.com/*",
+            "https://www.discord.com/*"
+          ]
+        },
+        {
+          "css": [
+            "webmodding/base.css",
+            "webmodding/x.css"
+          ],
+          "matches": [
+            "https://x.com/*",
+            "https://www.x.com/*",
+            "https://twitter.com/*",
+            "https://www.twitter.com/*",
+            "https://mobile.twitter.com/*"
+          ]
+        }
+      ],
+      "shaders": {
+        "Tactical HUD": {
+          "path": "shader/tactical_hud.txt",
+          "animation": {
+            "duration": 10,
+            "steps": 20
+          }
+        },
+        "Tactical Visor": {
+          "path": "shader/tactical_visor.txt"
+        }
+      },
+      "theme": {
+        "dark": {
+          "gx_accent": {
+            "h": 59,
+            "s": 100,
+            "l": 50
+          },
+          "gx_secondary_base": {
+            "h": 230,
+            "s": 10,
+            "l": 16
+          }
+        },
+        "light": {
+          "gx_accent": {
+            "h": 59,
+            "s": 100,
+            "l": 48
+          },
+          "gx_secondary_base": {
+            "h": 220,
+            "s": 6,
+            "l": 91
+          }
+        }
+      },
+      "wallpaper": {
+        "dark": {
+          "image": "wallpaper/dark.jpg",
+          "text_color": "#FFFFFF",
+          "text_shadow": "#0F1015"
+        },
+        "light": {
+          "image": "wallpaper/light.jpg",
+          "text_color": "#131419",
+          "text_shadow": "#FFFFFF"
+        }
+      },
+      "app_icon": [
+        {
+          "id": "endfield_official",
+          "name": "Endfield",
+          "path": "app_icon/endfield.png"
+        }
+      ]
+    }
+  }
+}

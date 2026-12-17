@@ -1,0 +1,13 @@
+Arknights: Endfield — Opera GX Mod
+Fan-made personal project. Not an official Hypergryph, Gryphline, or Opera product.
+
+The background music, UI sounds, wallpaper source, and icon artwork bundled with
+the Official Edition were taken from the public Arknights: Endfield website
+(endfield.gryphline.com) for personal use inside this browser mod. Arknights,
+Endfield, and the related names and marks belong to Hypergryph and Gryphline.
+
+Do not upload this mod to a public store, and do not redistribute the audio
+or artwork as your own. Keep it for your own Opera GX profile.
+
+The mod code (manifest layout, build script, CSS, and shaders) is provided
+so you can load and extend the mod for personal use.
