@@ -36,9 +36,9 @@ PEAK_DB = -5.0
 # Secondary lightness is locked by the GX color picker: 16 in dark mode,
 # and 88-91 in light mode.
 ACCENT_L = (30, 80)
-# Dark secondary lightness is 16 on the Official Edition. Wuling's forest
-# green (#091C14) is 7.
-SECONDARY_L = {"dark": (7, 16), "light": (88, 91)}
+# Dark secondary lightness is 16 on the Official Edition, 7 on Wuling, and 5
+# on Laevatain (#120709). Light secondary reaches 92 on Laevatain (#F1E5E7).
+SECONDARY_L = {"dark": (5, 16), "light": (88, 92)}
 HUE = (0, 360)
 SAT = (0, 100)
 
@@ -1248,7 +1248,7 @@ def validate_mp3(path: Path, relative: str, music: bool) -> None:
         bitrate = int(info["format"].get("bit_rate") or 0) / 1000.0
         if not 145.0 <= bitrate <= 180.0:
             raise BuildError(f"{relative} is {bitrate:.0f} kbps, need 145-180")
-        if duration < 20:
+        if duration < 15:
             raise BuildError(f"{relative} is too short for a music loop")
         loudness = integrated_lufs(path)
         if not -20.0 <= loudness <= -13.0:

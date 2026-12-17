@@ -1,0 +1,18 @@
+/*
+ * YouTube. Progress bar in crimson. Heights and positions stay put.
+ */
+
+.ytp-play-progress,
+.ytp-swatch-background-color {
+  background-color: #D62839 !important;
+}
+
+.ytp-scrubber-button {
+  background-color: #D62839 !important;
+}
+
+ytd-searchbox input:focus,
+input#search:focus {
+  outline: 2px solid #D62839 !important;
+  outline-offset: 1px;
+}

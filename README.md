@@ -1,6 +1,6 @@
 # Arknights: Endfield — Opera GX Mod (Official Edition)
 
-**English.** Two fan-made Opera GX mods live in this repo. **Official Edition** (`mods/endfield-official`) is tactical yellow on the Talos-II daylight plate. **Wuling Edition** (`mods/endfield-wuling`) is turquoise on very dark green, with the misty shrine wallpaper and a short loop of *Peace Under a Vast Sky*. Load either folder in Opera GX. You do not need to build anything. Neither pack is a Hypergryph or Opera product.
+**English.** Three fan-made Opera GX mods live in this repo. **Official Edition** (`mods/endfield-official`) is tactical yellow on the Talos-II daylight plate. **Wuling Edition** (`mods/endfield-wuling`) is turquoise on very dark green. **Laevatain Edition** (`mods/endfield-laevatain`) is crimson on almost-black red, with the flame wallpaper and a short loop of *Blurring*. Load any of those folders in Opera GX. You do not need to build anything. None of the packs is a Hypergryph or Opera product.
 
 ## Was du laden musst
 
@@ -12,8 +12,8 @@ Der fertige Mod liegt schon im Repository. Python, ffmpeg oder Node brauchst du 
 4. Gib in die Adresszeile `opera://extensions` ein und bestätige.
 5. Schalte oben rechts **Entwicklermodus** ein.
 6. Klicke **Entpackte Erweiterung laden**.
-7. Wähle den Ordner des Mods, in dem `manifest.json` direkt liegt: `mods/endfield-official` oder `mods/endfield-wuling`.
-8. Der Mod erscheint in der Liste. Öffne danach `opera://mods` oder das Mods-Panel in der GX-Seitenleiste und wähle ihn bei den Bereichen aus, die du nutzen willst. Das Laden allein schaltet Musik und Wallpaper noch nicht ein. Beide Mods können nebeneinander installiert sein. Im Panel suchst du dir pro Bereich aus, welches Pack gilt.
+7. Wähle den Ordner des Mods, in dem `manifest.json` direkt liegt: `mods/endfield-official`, `mods/endfield-wuling` oder `mods/endfield-laevatain`.
+8. Der Mod erscheint in der Liste. Öffne danach `opera://mods` oder das Mods-Panel in der GX-Seitenleiste und wähle ihn bei den Bereichen aus, die du nutzen willst. Das Laden allein schaltet Musik und Wallpaper noch nicht ein. Alle drei Mods können nebeneinander installiert sein. Im Panel suchst du dir pro Bereich aus, welches Pack gilt.
 
 ## Funktionen einzeln schalten
 
@@ -53,11 +53,32 @@ python3 tools/build_mod.py wuling
 
 Danach lädst du `mods/endfield-wuling` erneut.
 
+## Laevatain Edition
+
+`mods/endfield-laevatain` ist die dritte Fassung, Version 1.0.0, ebenfalls Schema 2.
+
+| Bereich | Was du hörst oder siehst |
+| --- | --- |
+| Theme | Crimson auf fast schwarzem Rot. Dunkel `#D62839` auf `#120709`, hell `#BC2332` auf `#F1E5E7`. |
+| Wallpaper | Dieselbe Flammen-Aufnahme für Hell und Dunkel. Speed-Dial-Text ist weiß `#FFFFFF` mit Schatten `#120709`. |
+| Hintergrundmusik | *Blurring*, Laevatains Character EP von Metal Scar Radio, Naylon und chengcheng, als kurze, schon geloopt Vorschau. |
+| Sounds | Dieselben leisen Tastatur- und Browser-Sounds wie in der Official Edition v1.0.2. Buchstaben bleiben bei einer einzigen Datei, `keyboard/letter_1.wav`. |
+| Shader und Web-Modding | Dieselbe ruhige HUD-Form, in Crimson `#D62839` auf `#120709`. |
+| App-Icon | Das Endfield-Zeichen, Crimson auf fast schwarzem Rot. |
+
+Die Musikdatei `packs/laevatain/music/blurring.mp3` ist die kurze Vorschau. Die volle Fassung (3:21) legst du unter **demselben Dateinamen** in `packs/laevatain/music/` ab und baust neu:
+
+```bash
+python3 tools/build_mod.py laevatain
+```
+
+Danach lädst du `mods/endfield-laevatain` erneut.
+
 ## Charakter-Packs
 
 `shared/` ist die gemeinsame Basis: Palette, Theme-Grenzen, UI-Sounds, Shader und CSS. `packs/official/` ist die Official Edition. Ein neues Pack wird ein eigener Ordner daneben und ein eigener Mod unter `mods/`.
 
-So kommt später zum Beispiel Last Rite oder Laevatain dazu:
+So kommt später zum Beispiel Last Rite dazu:
 
 1. Lies `packs/_template/ANLEITUNG.md`.
 2. Kopiere `packs/_template` nach `packs/last-rite`.
@@ -75,6 +96,7 @@ Das ist optional. `mods/endfield-official` und `mods/endfield-wuling` liegen sch
 python3 -m pip install -r tools/requirements.txt
 python3 tools/build_mod.py official
 python3 tools/build_mod.py wuling
+python3 tools/build_mod.py laevatain
 ```
 
 Dafür müssen `ffmpeg` und `ffprobe` installiert sein. Das Skript schreibt den entpackten Mod und prüft danach:
@@ -89,7 +111,7 @@ Dafür müssen `ffmpeg` und `ffprobe` installiert sein. Das Skript schreibt den 
 - Tastatur-Sounds sind kurze 16-bit-WAVs
 - Shader sind SkSL (die GLSL-Variante, die Opera GX ausführt): erlaubte Uniforms, `main()`, Klammern, `iChunk.eval`
 
-`python3 tools/build_mod.py --list` zeigt die Packs. `python3 tools/build_mod.py --validate mods/endfield-official` und `python3 tools/build_mod.py --validate mods/endfield-wuling` prüfen einen schon gebauten Ordner noch einmal.
+`python3 tools/build_mod.py --list` zeigt die Packs. `python3 tools/build_mod.py --validate mods/endfield-official`, `mods/endfield-wuling` und `mods/endfield-laevatain` prüfen einen schon gebauten Ordner noch einmal.
 
 ## Farben
 
@@ -113,7 +135,7 @@ Opera GX mischt Theme-Farben in HSL und sperrt die Helligkeit der Flächenfarbe.
 
 ## Audio
 
-Die UI-Sounds stammen von der öffentlichen Arknights: Endfield-Website von Gryphline / Hypergryph. *Peace Under a Vast Sky* ist von Metal Scar Radio & MeLo_綠蘿組. Beides liegt den Mods für den persönlichen Gebrauch bei. Bitte lade die Mods nicht in einen öffentlichen Store und gib die Töne nicht als eigene Arbeit weiter. Der Text steht in `mods/endfield-official/license.txt` und `mods/endfield-wuling/license.txt`.
+Die UI-Sounds stammen von der öffentlichen Arknights: Endfield-Website von Gryphline / Hypergryph. *Peace Under a Vast Sky* ist von Metal Scar Radio & MeLo_綠蘿組. *Blurring* ist von Metal Scar Radio, Naylon und chengcheng. Alles liegt den Mods für den persönlichen Gebrauch bei. Bitte lade die Mods nicht in einen öffentlichen Store und gib die Töne nicht als eigene Arbeit weiter. Der Text steht in den `license.txt`-Dateien der drei Mods.
 
 ## Ordner
 
@@ -121,8 +143,10 @@ Die UI-Sounds stammen von der öffentlichen Arknights: Endfield-Website von Gryp
 shared/                 Basis für jedes Pack (Palette, Shader, CSS, Quelldateien)
 packs/official/         Official Edition, inklusive der leisen UI-Sounds
 packs/wuling/           Wuling Edition (Wallpaper, Musik, Türkis-Shader und CSS)
-packs/_template/        Vorlage und Anleitung für Last Rite, Laevatain, …
+packs/laevatain/        Laevatain Edition (Wallpaper, Musik, Crimson-Shader und CSS)
+packs/_template/        Vorlage und Anleitung für Last Rite, …
 tools/build_mod.py      Bauen und Prüfen
 mods/endfield-official/ Fertige Official Edition
 mods/endfield-wuling/   Fertige Wuling Edition
+mods/endfield-laevatain/ Fertige Laevatain Edition
 ```

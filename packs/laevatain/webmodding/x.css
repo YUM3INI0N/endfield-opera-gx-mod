@@ -1,0 +1,13 @@
+/*
+ * X / Twitter. Crimson inset edge on the compose control.
+ */
+
+[data-testid="SideNav_NewTweet_Button"],
+a[href="/compose/post"],
+a[href="/compose/tweet"] {
+  box-shadow: inset 0 0 0 1px #D62839;
+}
+
+a:hover {
+  text-decoration-color: #D62839;
+}
