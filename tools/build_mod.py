@@ -665,7 +665,7 @@ def build_images(pack: dict, output: Path) -> None:
 
 def build_support_files(pack: dict, output: Path) -> dict:
     shutil.copyfile(REPO / "shared" / "license.txt", output / "license.txt")
-    shader_manifest = {}
+    shader_manifest = []
     shader_dir = output / "shader"
     shader_dir.mkdir(parents=True)
     for shader in resolve_shaders(pack):
@@ -679,7 +679,11 @@ def build_support_files(pack: dict, output: Path) -> dict:
             raise BuildError(f"{src.name}: " + "; ".join(problems))
         dest_name = src.name
         shutil.copyfile(src, shader_dir / dest_name)
-        entry = {"path": f"shader/{dest_name}"}
+        entry = {
+            "id": shader.get("id") or slug(shader["name"]),
+            "name": shader["name"],
+            "path": f"shader/{dest_name}",
+        }
         if animated:
             duration = shader["animation"]["duration"]
             steps = shader["animation"]["steps"]
@@ -688,7 +692,7 @@ def build_support_files(pack: dict, output: Path) -> dict:
             if duration < 1 or not 2 <= steps <= 60:
                 raise BuildError(f"{shader['name']} animation should stay at 2-60 steps")
             entry["animation"] = {"duration": duration, "steps": steps}
-        shader_manifest[shader["name"]] = entry
+        shader_manifest.append(entry)
 
     sites = load_json(REPO / "shared" / "webmodding" / "sites.json")
     page_styles = []
@@ -706,8 +710,37 @@ def build_support_files(pack: dict, output: Path) -> dict:
                 shutil.copyfile(src, web_dir / src.name)
                 copied.add(src.name)
             relative.append(dest_rel)
-        page_styles.append({"css": relative, "matches": group["matches"]})
+        page_styles.append(
+            {
+                "id": group["id"],
+                "name": group.get("name") or group["id"],
+                "css": relative,
+                "matches": group["matches"],
+            }
+        )
     return {"shaders": shader_manifest, "page_styles": page_styles}
+
+
+def slug(text: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+    return cleaned or "item"
+
+
+def wallpaper_face(image: str, text: str, shadow: str, label: str) -> dict:
+    """Schema 2 wallpaper face. Static JPG, so there is no video first_frame."""
+    return {
+        "image": image,
+        "speeddial_position": "top",
+        "text_color": hex_color(text, f"{label} text"),
+        "text_shadow": hex_color(shadow, f"{label} shadow"),
+        "ui_settings": {
+            "background_blur": 0,
+            "background_opacity": 0,
+            "focus_mode": False,
+            "islands_opacity": 0,
+            "vignette_strength": 35,
+        },
+    }
 
 
 def hex_color(value: str, label: str) -> str:
@@ -732,31 +765,63 @@ def write_manifest(pack: dict, output: Path, sounds: dict, support: dict, theme:
         },
         "mod": {
             "license": "license.txt",
-            "schema_version": 1,
+            "schema_version": 2,
             "payload": {
-                "background_music": ["music/endfield_main_theme.mp3"],
-                "browser_sounds": sounds["browser_sounds"],
-                "keyboard_sounds": sounds["keyboard_sounds"],
-                "page_styles": support["page_styles"],
-                "shaders": support["shaders"],
-                "theme": theme,
-                "wallpaper": {
-                    "dark": {
-                        "image": "wallpaper/dark.jpg",
-                        "text_color": hex_color(wallpaper["dark_text_color"], "dark text"),
-                        "text_shadow": hex_color(wallpaper["dark_text_shadow"], "dark shadow"),
-                    },
-                    "light": {
-                        "image": "wallpaper/light.jpg",
-                        "text_color": hex_color(wallpaper["light_text_color"], "light text"),
-                        "text_shadow": hex_color(wallpaper["light_text_shadow"], "light shadow"),
-                    },
-                },
                 "app_icon": [
                     {
                         "id": app_icon["id"],
                         "name": app_icon["name"],
                         "path": "app_icon/endfield.png",
+                    }
+                ],
+                "background_music": [
+                    {
+                        "author": "Gryphline",
+                        "id": "endfield_main_theme",
+                        "name": pack.get("music_title") or "Endfield Main Theme",
+                        "tracks": ["music/endfield_main_theme.mp3"],
+                    }
+                ],
+                "browser_sounds": [
+                    {
+                        "id": "endfield_ui",
+                        "name": "Endfield UI",
+                        "sounds": sounds["browser_sounds"],
+                    }
+                ],
+                "keyboard_sounds": [
+                    {
+                        "id": "endfield_keys",
+                        "name": "Endfield Keys",
+                        "sounds": sounds["keyboard_sounds"],
+                    }
+                ],
+                "page_styles": support["page_styles"],
+                "shaders": support["shaders"],
+                "theme": [
+                    {
+                        "id": "endfield_palette",
+                        "name": "Endfield",
+                        "dark": theme["dark"],
+                        "light": theme["light"],
+                    }
+                ],
+                "wallpaper": [
+                    {
+                        "id": "talos_ii",
+                        "name": "Talos-II",
+                        "dark": wallpaper_face(
+                            "wallpaper/dark.jpg",
+                            wallpaper["dark_text_color"],
+                            wallpaper["dark_text_shadow"],
+                            "dark",
+                        ),
+                        "light": wallpaper_face(
+                            "wallpaper/light.jpg",
+                            wallpaper["light_text_color"],
+                            wallpaper["light_text_shadow"],
+                            "light",
+                        ),
                     }
                 ],
             },
@@ -803,12 +868,13 @@ def validate_mod(mod_dir: Path) -> None:
     if "512" not in icons:
         fail("icons.512 is required")
     mod = manifest.get("mod") or {}
-    if mod.get("schema_version") != 1:
-        fail("mod.schema_version must be 1")
+    if mod.get("schema_version") != 2:
+        fail("mod.schema_version must be 2 (app_icon and the list-shaped payload require it)")
     if not mod.get("license"):
         fail("mod.license is missing")
     payload = mod.get("payload") or {}
     for key in (
+        "app_icon",
         "background_music",
         "browser_sounds",
         "keyboard_sounds",
@@ -816,59 +882,12 @@ def validate_mod(mod_dir: Path) -> None:
         "shaders",
         "theme",
         "wallpaper",
-        "app_icon",
     ):
         if key not in payload:
             fail(f"payload is missing {key}")
-    try:
-        check_theme(payload.get("theme") or {})
-    except BuildError as exc:
-        fail(str(exc))
-
-    browser = payload.get("browser_sounds") or {}
-    keyboard = payload.get("keyboard_sounds") or {}
-    if not isinstance(browser, dict) or not isinstance(keyboard, dict):
-        fail("schema 1 stores browser_sounds and keyboard_sounds as objects")
-    for slot in BROWSER_SLOTS:
-        files = browser.get(slot)
-        if not isinstance(files, list) or not files or not all(isinstance(item, str) for item in files):
-            fail(f"browser_sounds.{slot} needs a list of files")
-    for slot in KEYBOARD_SLOTS:
-        files = keyboard.get(slot)
-        if not isinstance(files, list) or not files or not all(isinstance(item, str) for item in files):
-            fail(f"keyboard_sounds.{slot} needs a list of files")
-    if isinstance(keyboard.get("TYPING_LETTER"), list) and len(keyboard["TYPING_LETTER"]) < 2:
-        fail("TYPING_LETTER should offer more than one click")
-
-    music = payload.get("background_music")
-    if not isinstance(music, list) or not music or not all(isinstance(item, str) for item in music):
-        fail("background_music must be a list of paths")
-
-    wallpaper = payload.get("wallpaper") or {}
-    for mode in ("dark", "light"):
-        entry = wallpaper.get(mode) or {}
-        for field in ("image", "text_color", "text_shadow"):
-            if field not in entry:
-                fail(f"wallpaper.{mode}.{field} is missing")
-        for field in ("text_color", "text_shadow"):
-            if field in entry and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(entry[field])):
-                fail(f"wallpaper.{mode}.{field} must be #RRGGBB")
-
-    app_icons = payload.get("app_icon")
-    if not isinstance(app_icons, list) or not app_icons:
-        fail("app_icon must be a list")
-    else:
-        for item in app_icons:
-            if not isinstance(item, dict) or not {"id", "name", "path"} <= set(item):
-                fail("each app_icon needs id, name, and path")
-
-    for group in payload.get("page_styles") or []:
-        if not isinstance(group, dict) or not group.get("css") or not group.get("matches"):
-            fail("each page style needs css and matches")
-            continue
-        for pattern in group["matches"]:
-            if not re.fullmatch(r"https://[A-Za-z0-9.*-]+/.*", str(pattern)):
-                fail(f"match pattern looks wrong: {pattern}")
+    # Schema 1 stored several of these as objects or bare path lists. Opera GX
+    # rejects that mix once schema_version is 2, and rejects app_icon below 2.
+    check_schema2_payload(payload, fail)
 
     referenced: list[str] = []
     if mod.get("license"):
@@ -924,9 +943,151 @@ def validate_mod(mod_dir: Path) -> None:
     print(f"valid: {mod_dir}")
 
 
+def component_list(value, label: str, fail) -> list:
+    if not isinstance(value, list) or not value:
+        fail(f"{label} must be a non-empty list of components")
+        return []
+    components = []
+    for index, item in enumerate(value):
+        if not isinstance(item, dict):
+            fail(f"{label}[{index}] must be an object")
+            continue
+        if not isinstance(item.get("id"), str) or not item["id"]:
+            fail(f"{label}[{index}] needs an id")
+        if not isinstance(item.get("name"), str) or not item["name"]:
+            fail(f"{label}[{index}] needs a name")
+        components.append(item)
+    return components
+
+
+def sound_files(sounds, label: str, slot: str, fail) -> None:
+    files = sounds.get(slot) if isinstance(sounds, dict) else None
+    if not isinstance(files, list) or not files or not all(isinstance(item, str) and item for item in files):
+        fail(f"{label}.{slot} needs a list of files")
+
+
+def check_schema2_payload(payload: dict, fail) -> None:
+    for item in component_list(payload.get("app_icon"), "app_icon", fail):
+        if not isinstance(item.get("path"), str) or not item["path"]:
+            fail(f"app_icon {item.get('id')} needs a path")
+
+    for item in component_list(payload.get("background_music"), "background_music", fail):
+        tracks = item.get("tracks")
+        if not isinstance(tracks, list) or not tracks or not all(isinstance(track, str) and track for track in tracks):
+            fail(f"background_music {item.get('id')} needs a tracks list")
+        author = item.get("author")
+        if author is not None and not isinstance(author, str):
+            fail(f"background_music {item.get('id')} author must be a string")
+
+    browser_sets = component_list(payload.get("browser_sounds"), "browser_sounds", fail)
+    for item in browser_sets:
+        sounds = item.get("sounds")
+        if not isinstance(sounds, dict):
+            fail(f"browser_sounds {item.get('id')} needs a sounds object")
+            continue
+        for slot in BROWSER_SLOTS:
+            sound_files(sounds, f"browser_sounds {item.get('id')}", slot, fail)
+        unknown = set(sounds) - set(BROWSER_SLOTS)
+        if unknown:
+            fail("unknown browser sound slots: " + ", ".join(sorted(unknown)))
+
+    keyboard_sets = component_list(payload.get("keyboard_sounds"), "keyboard_sounds", fail)
+    for item in keyboard_sets:
+        sounds = item.get("sounds")
+        if not isinstance(sounds, dict):
+            fail(f"keyboard_sounds {item.get('id')} needs a sounds object")
+            continue
+        for slot in KEYBOARD_SLOTS:
+            sound_files(sounds, f"keyboard_sounds {item.get('id')}", slot, fail)
+        letters = sounds.get("TYPING_LETTER")
+        if isinstance(letters, list) and len(letters) < 2:
+            fail("TYPING_LETTER should offer more than one click")
+        unknown = set(sounds) - set(KEYBOARD_SLOTS)
+        if unknown:
+            fail("unknown keyboard sound slots: " + ", ".join(sorted(unknown)))
+
+    for item in component_list(payload.get("page_styles"), "page_styles", fail):
+        css = item.get("css")
+        matches = item.get("matches")
+        if not isinstance(css, list) or not css or not all(isinstance(path, str) and path for path in css):
+            fail(f"page_styles {item.get('id')} needs a css list")
+        if not isinstance(matches, list) or not matches:
+            fail(f"page_styles {item.get('id')} needs matches")
+            continue
+        for pattern in matches:
+            if not re.fullmatch(r"https://[A-Za-z0-9.*-]+/.*", str(pattern)):
+                fail(f"match pattern looks wrong: {pattern}")
+
+    for item in component_list(payload.get("shaders"), "shaders", fail):
+        if not isinstance(item.get("path"), str) or not item["path"]:
+            fail(f"shader {item.get('id')} needs a path")
+        animation = item.get("animation")
+        if animation is None:
+            continue
+        if not isinstance(animation, dict):
+            fail(f"shader {item.get('id')} animation must be an object")
+            continue
+        duration = animation.get("duration")
+        steps = animation.get("steps")
+        if isinstance(duration, bool) or not isinstance(duration, int) or duration < 1:
+            fail(f"shader {item.get('id')} animation.duration must be a positive integer")
+        if isinstance(steps, bool) or not isinstance(steps, int) or not 2 <= steps <= 3600:
+            fail(f"shader {item.get('id')} animation.steps must be an integer from 2 to 3600")
+
+    for item in component_list(payload.get("theme"), "theme", fail):
+        if not isinstance(item.get("dark"), dict) or not isinstance(item.get("light"), dict):
+            fail(f"theme {item.get('id')} needs dark and light objects")
+            continue
+        try:
+            check_theme({"dark": item["dark"], "light": item["light"]})
+        except BuildError as exc:
+            fail(str(exc))
+
+    positions = {"top", "left", "right", "bottom"}
+    ui_bounds = {
+        "background_blur": (0, 100),
+        "background_opacity": (0, 100),
+        "islands_opacity": (0, 100),
+        "vignette_strength": (0, 100),
+    }
+    for item in component_list(payload.get("wallpaper"), "wallpaper", fail):
+        for mode in ("dark", "light"):
+            face = item.get(mode)
+            if not isinstance(face, dict):
+                fail(f"wallpaper {item.get('id')} needs a {mode} object")
+                continue
+            if not isinstance(face.get("image"), str) or not face["image"]:
+                fail(f"wallpaper {item.get('id')}.{mode} needs an image")
+            for field in ("text_color", "text_shadow"):
+                if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(face.get(field, ""))):
+                    fail(f"wallpaper {item.get('id')}.{mode}.{field} must be #RRGGBB")
+            position = face.get("speeddial_position")
+            if position is not None and position not in positions:
+                fail(f"wallpaper {item.get('id')}.{mode}.speeddial_position must be top, left, right, or bottom")
+            settings = face.get("ui_settings")
+            if settings is None:
+                continue
+            if not isinstance(settings, dict):
+                fail(f"wallpaper {item.get('id')}.{mode}.ui_settings must be an object")
+                continue
+            for key, bounds in ui_bounds.items():
+                if key not in settings:
+                    continue
+                value = settings[key]
+                if isinstance(value, bool) or not isinstance(value, int) or not bounds[0] <= value <= bounds[1]:
+                    fail(f"wallpaper {item.get('id')}.{mode}.ui_settings.{key} must be an integer from {bounds[0]} to {bounds[1]}")
+            if "focus_mode" in settings and not isinstance(settings["focus_mode"], bool):
+                fail(f"wallpaper {item.get('id')}.{mode}.ui_settings.focus_mode must be true or false")
+            if face.get("image", "").lower().endswith((".mp4", ".webm")) and not face.get("first_frame"):
+                fail(f"wallpaper {item.get('id')}.{mode} video needs a first_frame")
+
+
 def shader_is_animated(payload: dict, relative: str) -> bool:
-    for entry in (payload.get("shaders") or {}).values():
-        if entry.get("path") == relative:
+    shaders = payload.get("shaders") or []
+    if not isinstance(shaders, list):
+        return False
+    for entry in shaders:
+        if isinstance(entry, dict) and entry.get("path") == relative:
             return "animation" in entry
     return False
 

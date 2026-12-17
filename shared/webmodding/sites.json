@@ -2,6 +2,7 @@
   "groups": [
     {
       "id": "google",
+      "name": "Google",
       "css": ["webmodding/base.css", "webmodding/google.css"],
       "matches": [
         "https://www.google.com/*",
@@ -12,6 +13,7 @@
     },
     {
       "id": "youtube",
+      "name": "YouTube",
       "css": ["webmodding/base.css", "webmodding/youtube.css"],
       "matches": [
         "https://www.youtube.com/*",
@@ -21,6 +23,7 @@
     },
     {
       "id": "github",
+      "name": "GitHub",
       "css": ["webmodding/base.css", "webmodding/github.css"],
       "matches": [
         "https://github.com/*",
@@ -29,6 +32,7 @@
     },
     {
       "id": "discord",
+      "name": "Discord",
       "css": ["webmodding/base.css", "webmodding/discord.css"],
       "matches": [
         "https://discord.com/*",
@@ -37,6 +41,7 @@
     },
     {
       "id": "x",
+      "name": "X",
       "css": ["webmodding/base.css", "webmodding/x.css"],
       "matches": [
         "https://x.com/*",

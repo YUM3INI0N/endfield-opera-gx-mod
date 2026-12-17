@@ -4,7 +4,7 @@
   "name": "Arknights: Endfield — Official Edition",
   "description": "Fan-made Opera GX mod of the official Arknights: Endfield site. Tactical yellow on obsidian, Talos-II wallpapers, site UI sounds, and the main theme. Personal use.",
   "developer": "Endfield GX",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "output": "mods/endfield-official",
   "icon": "shared/source/endfield_gx_icon.png",
   "music": "shared/source/audio/bgm.mp3",
