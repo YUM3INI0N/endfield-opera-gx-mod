@@ -1,0 +1,74 @@
+{
+  "source": "/workspace/endfield-assets/wuling-pack/wallpaper_wuling.jpg",
+  "sampled": {
+    "teal_jade_median": "#436d7c",
+    "teal_jade_bright": "#86abb1",
+    "teal_mid": "#2f5966",
+    "mist_sky": "#98a5ad",
+    "sakura_median": "#aa7f89",
+    "sakura_bright": "#e2b3b3",
+    "foliage_green_bright": "#578769",
+    "deep_forest_shadow": "#091c0e",
+    "dark_teal_shadow": "#032b37"
+  },
+  "recommended_sakura_accent": {
+    "dark": {
+      "gx_accent": {
+        "hex": "#e8a3b8",
+        "h": 342,
+        "s": 60,
+        "l": 77
+      },
+      "gx_secondary_base": {
+        "hex": "#0f2a30",
+        "h": 191,
+        "s": 52,
+        "l": 12
+      }
+    },
+    "light": {
+      "gx_accent": {
+        "hex": "#c4647f",
+        "h": 343,
+        "s": 45,
+        "l": 58
+      },
+      "gx_secondary_base": {
+        "hex": "#d9e6e6",
+        "h": 180,
+        "s": 21,
+        "l": 88
+      }
+    }
+  },
+  "alternative_jade_accent": {
+    "dark": {
+      "gx_accent": {
+        "hex": "#5fc9b4",
+        "h": 168,
+        "s": 50,
+        "l": 58
+      },
+      "gx_secondary_base": {
+        "hex": "#0d2117",
+        "h": 150,
+        "s": 43,
+        "l": 9
+      }
+    },
+    "light": {
+      "gx_accent": {
+        "hex": "#2a9d8a",
+        "h": 170,
+        "s": 58,
+        "l": 39
+      },
+      "gx_secondary_base": {
+        "hex": "#d9e6e6",
+        "h": 180,
+        "s": 21,
+        "l": 88
+      }
+    }
+  }
+}
