@@ -1,6 +1,6 @@
-// Wuling sakura HUD
+// Wuling turquoise HUD
 // Same quiet scan, vignette, and corner brackets as the Endfield HUD,
-// tinted with the sakura accent #E8A3B8.
+// tinted with the turquoise accent #45D9B8.
 
 uniform shader iChunk;
 uniform float2 iChunkSize;
@@ -32,11 +32,11 @@ vec4 main(vec2 xy) {
     float horizontal = step(corner.y, pixel.y * 1.5) * step(corner.x, arm);
     float bracket = clamp(vertical + horizontal, 0.0, 1.0);
 
-    vec3 sakura = vec3(0.910, 0.639, 0.722);
+    vec3 turquoise = vec3(0.2706, 0.8510, 0.7216);
     vec3 rgb = color.rgb * scan;
     rgb = mix(rgb, rgb * vec3(0.62), clamp(vignette, 0.0, 1.0) * 0.38);
-    rgb = rgb + sakura * (beam * 0.028);
-    rgb = mix(rgb, sakura, bracket * 0.55);
+    rgb = rgb + turquoise * (beam * 0.028);
+    rgb = mix(rgb, turquoise, bracket * 0.55);
 
     return vec4(rgb, color.a);
 }

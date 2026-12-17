@@ -1,6 +1,6 @@
 # Arknights: Endfield — Opera GX Mod (Official Edition)
 
-**English.** Two fan-made Opera GX mods live in this repo. **Official Edition** (`mods/endfield-official`) is tactical yellow on the Talos-II daylight plate. **Wuling Edition** (`mods/endfield-wuling`) is sakura on jade, with the misty shrine wallpaper and a short loop of *Peace Under a Vast Sky*. Load either folder in Opera GX. You do not need to build anything. Neither pack is a Hypergryph or Opera product.
+**English.** Two fan-made Opera GX mods live in this repo. **Official Edition** (`mods/endfield-official`) is tactical yellow on the Talos-II daylight plate. **Wuling Edition** (`mods/endfield-wuling`) is turquoise on very dark green, with the misty shrine wallpaper and a short loop of *Peace Under a Vast Sky*. Load either folder in Opera GX. You do not need to build anything. Neither pack is a Hypergryph or Opera product.
 
 ## Was du laden musst
 
@@ -34,16 +34,16 @@ Farben, Lautstärke und ob ein Shader läuft, stellst du danach ganz normal in O
 
 ## Wuling Edition
 
-`mods/endfield-wuling` ist die zweite Fassung, Version 1.0.0, ebenfalls Schema 2.
+`mods/endfield-wuling` ist die zweite Fassung, Version 1.0.1, ebenfalls Schema 2.
 
 | Bereich | Was du hörst oder siehst |
 | --- | --- |
-| Theme | Sakura auf Jade. Dunkel `#E8A3B8` auf `#0F2A30`, hell `#C4647F` auf `#D9E6E6`. |
+| Theme | Türkis auf sehr dunklem Grün. Dunkel `#45D9B8` auf `#091C14`, hell `#2A9D8A` auf `#D9E6E2`. |
 | Wallpaper | Dieselbe neblige Schrein-Aufnahme für Hell und Dunkel. Speed-Dial-Text ist weiß `#FFFFFF` mit Waldschatten `#091C0E`. |
 | Hintergrundmusik | *Peace Under a Vast Sky* von Metal Scar Radio & MeLo_綠蘿組, als kurze, schon geloopt Vorschau. |
 | Sounds | Dieselben leisen Tastatur- und Browser-Sounds wie in der Official Edition v1.0.2. Buchstaben bleiben bei einer einzigen Datei, `keyboard/letter_1.wav`. |
-| Shader und Web-Modding | Dieselbe ruhige HUD-Form, in Sakura statt Gelb. |
-| App-Icon | Das Endfield-Zeichen, Sakura auf Jade. |
+| Shader und Web-Modding | Dieselbe ruhige HUD-Form, in Türkis `#45D9B8` auf sehr dunklem Grün `#091C14`. |
+| App-Icon | Das Endfield-Zeichen, Türkis auf sehr dunklem Grün. |
 
 Die Musikdatei `packs/wuling/music/peace_under_a_vast_sky.mp3` ist die kurze Vorschau. Die volle Fassung (3:31) legst du unter **demselben Dateinamen** in `packs/wuling/music/` ab und baust neu:
 
@@ -120,7 +120,7 @@ Die UI-Sounds stammen von der öffentlichen Arknights: Endfield-Website von Gryp
 ```text
 shared/                 Basis für jedes Pack (Palette, Shader, CSS, Quelldateien)
 packs/official/         Official Edition, inklusive der leisen UI-Sounds
-packs/wuling/           Wuling Edition (Wallpaper, Musik, Sakura-Shader und CSS)
+packs/wuling/           Wuling Edition (Wallpaper, Musik, Türkis-Shader und CSS)
 packs/_template/        Vorlage und Anleitung für Last Rite, Laevatain, …
 tools/build_mod.py      Bauen und Prüfen
 mods/endfield-official/ Fertige Official Edition

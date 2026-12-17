@@ -2,15 +2,15 @@
   "id": "wuling",
   "status": "ready",
   "name": "Arknights: Endfield — Wuling Edition",
-  "description": "Fan-made Opera GX mod for Wuling. Sakura on jade teal, the misty shrine wallpaper, Peace Under a Vast Sky, and the mild Endfield UI sounds. Personal use.",
+  "description": "Fan-made Opera GX mod for Wuling. Turquoise on very dark green, the misty shrine wallpaper, Peace Under a Vast Sky, and the mild Endfield UI sounds. Personal use.",
   "developer": "Endfield GX",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "output": "mods/endfield-wuling",
   "license": "packs/wuling/license.txt",
   "icon": "shared/source/endfield_gx_icon.png",
   "icon_colors": {
-    "background": [15, 42, 48],
-    "foreground": [232, 163, 184]
+    "background": [9, 28, 20],
+    "foreground": [69, 217, 184]
   },
   "app_icon_file": "app_icon/wuling.png",
   "app_icon": {
@@ -25,12 +25,12 @@
   "music_author": "Metal Scar Radio & MeLo_綠蘿組",
   "theme": {
     "dark": {
-      "gx_accent": { "h": 342, "s": 60, "l": 77 },
-      "gx_secondary_base": { "h": 191, "s": 52, "l": 12 }
+      "gx_accent": { "h": 167, "s": 66, "l": 56 },
+      "gx_secondary_base": { "h": 152, "s": 50, "l": 7 }
     },
     "light": {
-      "gx_accent": { "h": 343, "s": 45, "l": 58 },
-      "gx_secondary_base": { "h": 180, "s": 21, "l": 88 }
+      "gx_accent": { "h": 170, "s": 58, "l": 39 },
+      "gx_secondary_base": { "h": 165, "s": 21, "l": 88 }
     }
   },
   "theme_id": "wuling_palette",

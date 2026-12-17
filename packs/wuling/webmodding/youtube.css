@@ -1,18 +1,18 @@
 /*
- * YouTube. Progress bar in sakura. Heights and positions stay put.
+ * YouTube. Progress bar in turquoise. Heights and positions stay put.
  */
 
 .ytp-play-progress,
 .ytp-swatch-background-color {
-  background-color: #E8A3B8 !important;
+  background-color: #45D9B8 !important;
 }
 
 .ytp-scrubber-button {
-  background-color: #E8A3B8 !important;
+  background-color: #45D9B8 !important;
 }
 
 ytd-searchbox input:focus,
 input#search:focus {
-  outline: 2px solid #E8A3B8 !important;
+  outline: 2px solid #45D9B8 !important;
   outline-offset: 1px;
 }
