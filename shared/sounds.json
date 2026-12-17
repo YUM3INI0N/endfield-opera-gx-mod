@@ -103,19 +103,8 @@
       "slot": "TYPING_LETTER",
       "source": "03_arrow_click.mp3",
       "max_seconds": 0.08,
-      "filename": "letter_1.wav"
-    },
-    {
-      "slot": "TYPING_LETTER",
-      "source": "01_common_click.mp3",
-      "max_seconds": 0.1,
-      "filename": "letter_2.wav"
-    },
-    {
-      "slot": "TYPING_LETTER",
-      "source": "02_menu_click.mp3",
-      "max_seconds": 0.1,
-      "filename": "letter_3.wav"
+      "filename": "letter_1.wav",
+      "note": "One letter sound only. Extra files make Opera GX rotate clicks while typing."
     },
     {
       "slot": "TYPING_BACKSPACE",

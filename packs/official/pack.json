@@ -2,20 +2,43 @@
   "id": "official",
   "status": "ready",
   "name": "Arknights: Endfield — Official Edition",
-  "description": "Fan-made Opera GX mod of the official Arknights: Endfield site. Tactical yellow on obsidian, Talos-II wallpapers, site UI sounds, and the main theme. Personal use.",
+  "description": "Fan-made Opera GX mod of the official Arknights: Endfield site. Tactical yellow on obsidian, the Talos-II daylight plate, site UI sounds, and the main theme. Personal use.",
   "developer": "Endfield GX",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "output": "mods/endfield-official",
   "icon": "shared/source/endfield_gx_icon.png",
   "music": "shared/source/audio/bgm.mp3",
   "music_title": "Endfield Main Theme",
   "wallpaper": {
-    "dark": "shared/source/endfield_wallpaper_1920x1080.jpg",
-    "light": "derive",
-    "dark_text_color": "#FFFFFF",
-    "dark_text_shadow": "#0F1015",
+    "image": "packs/official/wallpaper/wallpaper_endfield.jpg",
+    "dark_text_color": "#131419",
+    "dark_text_shadow": "#FFFFFF",
     "light_text_color": "#131419",
     "light_text_shadow": "#FFFFFF"
+  },
+  "sounds": {
+    "root": "packs/official",
+    "browser": {
+      "CLICK": ["sound/click.mp3"],
+      "HOVER": ["sound/hover.mp3"],
+      "HOVER_UP": ["sound/hover.mp3"],
+      "IMPORTANT_CLICK": ["sound/important_click.mp3"],
+      "SWITCH_TOGGLE": ["sound/switch.mp3"],
+      "TAB_CLOSE": ["sound/close_tab.mp3"],
+      "TAB_INSERT": ["sound/new_tab.mp3"],
+      "TAB_SLASH": ["sound/tab_slash.mp3"],
+      "FEATURE_SWITCH_ON": ["sound/feature_switch_on.mp3"],
+      "FEATURE_SWITCH_OFF": ["sound/feature_switch_off.mp3"],
+      "LEVEL_UPGRADE": ["sound/level_upgrade.mp3"],
+      "LIMITER_ON": ["sound/limiter_on.mp3"],
+      "LIMITER_OFF": ["sound/limiter_off.mp3"]
+    },
+    "keyboard": {
+      "TYPING_LETTER": ["keyboard/letter_1.wav"],
+      "TYPING_BACKSPACE": ["keyboard/backspace.wav"],
+      "TYPING_SPACE": ["keyboard/space.wav"],
+      "TYPING_ENTER": ["keyboard/enter.wav"]
+    }
   },
   "shaders": [
     {
