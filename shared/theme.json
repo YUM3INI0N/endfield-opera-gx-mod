@@ -1,0 +1,10 @@
+{
+  "dark": {
+    "gx_accent": { "h": 59, "s": 100, "l": 50 },
+    "gx_secondary_base": { "h": 230, "s": 10, "l": 16 }
+  },
+  "light": {
+    "gx_accent": { "h": 59, "s": 100, "l": 48 },
+    "gx_secondary_base": { "h": 220, "s": 6, "l": 91 }
+  }
+}

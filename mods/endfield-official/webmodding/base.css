@@ -1,0 +1,25 @@
+/*
+ * Endfield base layer.
+ * Color, outline, and selection only. No width, height, margin, display,
+ * or position changes, so site layout stays intact.
+ *
+ * Palette: #FFFA00 tactical yellow, #131419 lore dark, #35373C steel, #B2B2B2 silver.
+ */
+
+::selection {
+  background: #FFFA00;
+  color: #131419;
+}
+
+:focus-visible {
+  outline: 2px solid #FFFA00 !important;
+  outline-offset: 2px;
+}
+
+html {
+  scrollbar-color: #FFFA00 #1f1f22;
+}
+
+a:hover {
+  text-decoration-color: #FFFA00;
+}

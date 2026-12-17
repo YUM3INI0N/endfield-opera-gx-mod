@@ -1,0 +1,50 @@
+{
+  "groups": [
+    {
+      "id": "google",
+      "css": ["webmodding/base.css", "webmodding/google.css"],
+      "matches": [
+        "https://www.google.com/*",
+        "https://google.com/*",
+        "https://www.google.de/*",
+        "https://google.de/*"
+      ]
+    },
+    {
+      "id": "youtube",
+      "css": ["webmodding/base.css", "webmodding/youtube.css"],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*"
+      ]
+    },
+    {
+      "id": "github",
+      "css": ["webmodding/base.css", "webmodding/github.css"],
+      "matches": [
+        "https://github.com/*",
+        "https://www.github.com/*"
+      ]
+    },
+    {
+      "id": "discord",
+      "css": ["webmodding/base.css", "webmodding/discord.css"],
+      "matches": [
+        "https://discord.com/*",
+        "https://www.discord.com/*"
+      ]
+    },
+    {
+      "id": "x",
+      "css": ["webmodding/base.css", "webmodding/x.css"],
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*",
+        "https://mobile.twitter.com/*"
+      ]
+    }
+  ]
+}

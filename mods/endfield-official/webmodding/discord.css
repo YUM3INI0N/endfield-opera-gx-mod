@@ -1,0 +1,8 @@
+/*
+ * Discord. Yellow links-on-hover and a steel scrollbar thumb.
+ * No panel widths, no display changes.
+ */
+
+a:hover {
+  text-decoration-color: #FFFA00;
+}

@@ -1,0 +1,29 @@
+{
+  "id": "your-character",
+  "status": "template",
+  "name": "Arknights: Endfield — Character Name",
+  "description": "Replace this with one sentence about the character pack.",
+  "developer": "Endfield GX",
+  "version": "1.0.0",
+  "output": "mods/endfield-your-character",
+  "inherits": ["theme", "sounds", "music", "webmodding", "shaders"],
+  "theme_overrides": {
+    "dark": { "gx_accent": { "h": 59 } },
+    "light": { "gx_accent": { "h": 59 } }
+  },
+  "icon": "packs/your-character/icon.png",
+  "music": null,
+  "wallpaper": {
+    "dark": "packs/your-character/wallpaper_dark.jpg",
+    "light": "packs/your-character/wallpaper_light.jpg",
+    "dark_text_color": "#FFFFFF",
+    "dark_text_shadow": "#0F1015",
+    "light_text_color": "#131419",
+    "light_text_shadow": "#FFFFFF"
+  },
+  "shaders": null,
+  "app_icon": {
+    "id": "endfield_character",
+    "name": "Character"
+  }
+}
