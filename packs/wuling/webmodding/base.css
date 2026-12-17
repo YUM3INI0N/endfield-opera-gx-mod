@@ -3,23 +3,23 @@
  * Color, outline, and selection only. No width, height, margin, display,
  * or position changes, so site layout stays intact.
  *
- * Palette: #E8A3B8 sakura, #0F2A30 jade night, #C4647F deeper sakura.
+ * Palette: #45D9B8 turquoise, #091C14 very dark green, #2A9D8A deep turquoise.
  */
 
 ::selection {
-  background: #E8A3B8;
-  color: #0F2A30;
+  background: #45D9B8;
+  color: #091C14;
 }
 
 :focus-visible {
-  outline: 2px solid #E8A3B8 !important;
+  outline: 2px solid #45D9B8 !important;
   outline-offset: 2px;
 }
 
 html {
-  scrollbar-color: #E8A3B8 #0F2A30;
+  scrollbar-color: #45D9B8 #091C14;
 }
 
 a:hover {
-  text-decoration-color: #E8A3B8;
+  text-decoration-color: #45D9B8;
 }

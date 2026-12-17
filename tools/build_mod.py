@@ -36,9 +36,9 @@ PEAK_DB = -5.0
 # Secondary lightness is locked by the GX color picker: 16 in dark mode,
 # and 88-91 in light mode.
 ACCENT_L = (30, 80)
-# Dark secondary lightness is 16 on the Official Edition. Wuling's sampled
-# jade (#0f2a30) is 12, and the palette's deeper forest alternative is 9.
-SECONDARY_L = {"dark": (9, 16), "light": (88, 91)}
+# Dark secondary lightness is 16 on the Official Edition. Wuling's forest
+# green (#091C14) is 7.
+SECONDARY_L = {"dark": (7, 16), "light": (88, 91)}
 HUE = (0, 360)
 SAT = (0, 100)
 
