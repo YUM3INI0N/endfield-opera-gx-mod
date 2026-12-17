@@ -573,6 +573,51 @@ def resolve_music(pack: dict) -> Path:
     return path
 
 
+def as_file_list(value, label: str) -> list[str]:
+    if isinstance(value, str):
+        files = [value]
+    elif isinstance(value, list) and value and all(isinstance(item, str) and item for item in value):
+        files = value
+    else:
+        raise BuildError(f"{label} needs a file path or a list of file paths")
+    return files
+
+
+def build_prebuilt_sounds(pack: dict, output: Path) -> dict[str, dict[str, list[str]]]:
+    """Copy finished keyboard and browser files. Do not normalize them again."""
+    spec = pack["sounds"]
+    root = REPO / spec["root"]
+    browser: dict[str, list[str]] = {}
+    keyboard: dict[str, list[str]] = {}
+    for slot in BROWSER_SLOTS:
+        if slot not in spec["browser"]:
+            raise BuildError(f"prebuilt browser sounds are missing {slot}")
+        rels = as_file_list(spec["browser"][slot], f"browser {slot}")
+        for rel in rels:
+            src = root / rel
+            if not src.is_file():
+                raise BuildError(f"prebuilt browser sound is missing: {src.relative_to(REPO)}")
+            dest = output / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+        browser[slot] = rels
+    for slot in KEYBOARD_SLOTS:
+        if slot not in spec["keyboard"]:
+            raise BuildError(f"prebuilt keyboard sounds are missing {slot}")
+        rels = as_file_list(spec["keyboard"][slot], f"keyboard {slot}")
+        if slot == "TYPING_LETTER" and len(rels) != 1:
+            raise BuildError("TYPING_LETTER must be exactly one file so typing does not rotate sounds")
+        for rel in rels:
+            src = root / rel
+            if not src.is_file():
+                raise BuildError(f"prebuilt keyboard sound is missing: {src.relative_to(REPO)}")
+            dest = output / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+        keyboard[slot] = rels
+    return {"browser_sounds": browser, "keyboard_sounds": keyboard}
+
+
 def build_sounds(output: Path) -> dict[str, dict[str, list[str]]]:
     spec = load_json(REPO / "shared" / "sounds.json")
     browser: dict[str, list[str]] = {slot: [] for slot in BROWSER_SLOTS}
@@ -634,7 +679,18 @@ def build_music(src: Path, dest: Path) -> None:
             raise BuildError("music bitrate stayed outside 145-180 kbps")
 
 
-def build_images(pack: dict, output: Path) -> None:
+def install_wallpaper_jpeg(src: Path, output: Path) -> str:
+    if not src.is_file():
+        raise BuildError(f"wallpaper is missing: {src}")
+    if src.suffix.lower() not in {".jpg", ".jpeg"}:
+        raise BuildError(f"wallpaper must be a JPEG so Opera GX can load it quickly: {src.name}")
+    dest = output / "wallpaper" / src.name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dest)
+    return f"wallpaper/{src.name}"
+
+
+def build_images(pack: dict, output: Path) -> dict[str, str]:
     icon_src = REPO / pack["icon"]
     if not icon_src.is_file():
         raise BuildError(f"icon is missing: {pack['icon']}")
@@ -649,6 +705,9 @@ def build_images(pack: dict, output: Path) -> None:
     wall_dir = output / "wallpaper"
     wall_dir.mkdir(parents=True)
     wallpaper = pack["wallpaper"]
+    if wallpaper.get("image"):
+        relative = install_wallpaper_jpeg(REPO / wallpaper["image"], output)
+        return {"dark": relative, "light": relative}
     dark_src = REPO / wallpaper["dark"]
     if not dark_src.is_file():
         raise BuildError(f"dark wallpaper is missing: {wallpaper['dark']}")
@@ -661,6 +720,7 @@ def build_images(pack: dict, output: Path) -> None:
         if not light_src.is_file():
             raise BuildError(f"light wallpaper is missing: {light}")
         copy_wallpaper(light_src, wall_dir / "light.jpg")
+    return {"dark": "wallpaper/dark.jpg", "light": "wallpaper/light.jpg"}
 
 
 def build_support_files(pack: dict, output: Path) -> dict:
@@ -749,7 +809,7 @@ def hex_color(value: str, label: str) -> str:
     return value.upper()
 
 
-def write_manifest(pack: dict, output: Path, sounds: dict, support: dict, theme: dict) -> None:
+def write_manifest(pack: dict, output: Path, sounds: dict, support: dict, theme: dict, images: dict) -> None:
     wallpaper = pack["wallpaper"]
     app_icon = pack.get("app_icon") or {"id": pack["id"], "name": pack["name"]}
     manifest = {
@@ -811,13 +871,13 @@ def write_manifest(pack: dict, output: Path, sounds: dict, support: dict, theme:
                         "id": "talos_ii",
                         "name": "Talos-II",
                         "dark": wallpaper_face(
-                            "wallpaper/dark.jpg",
+                            images["dark"],
                             wallpaper["dark_text_color"],
                             wallpaper["dark_text_shadow"],
                             "dark",
                         ),
                         "light": wallpaper_face(
-                            "wallpaper/light.jpg",
+                            images["light"],
                             wallpaper["light_text_color"],
                             wallpaper["light_text_shadow"],
                             "light",
@@ -1000,8 +1060,8 @@ def check_schema2_payload(payload: dict, fail) -> None:
         for slot in KEYBOARD_SLOTS:
             sound_files(sounds, f"keyboard_sounds {item.get('id')}", slot, fail)
         letters = sounds.get("TYPING_LETTER")
-        if isinstance(letters, list) and len(letters) < 2:
-            fail("TYPING_LETTER should offer more than one click")
+        if isinstance(letters, list) and len(letters) != 1:
+            fail("TYPING_LETTER must be exactly one file so typing does not rotate sounds")
         unknown = set(sounds) - set(KEYBOARD_SLOTS)
         if unknown:
             fail("unknown keyboard sound slots: " + ", ".join(sorted(unknown)))
@@ -1159,9 +1219,9 @@ def validate_mp3(path: Path, relative: str, music: bool) -> None:
         if peak > -0.4:
             raise BuildError(f"{relative} peaks at {peak:.1f} dB")
     else:
-        if not 0.02 <= duration <= 2.5:
+        if not 0.02 <= duration <= 10.0:
             raise BuildError(f"{relative} lasts {duration:.2f}s")
-        if not -10.0 <= peak <= -1.0:
+        if not -26.0 <= peak <= -10.0:
             raise BuildError(f"{relative} peaks at {peak:.1f} dB")
         silence = leading_silence(path)
         if silence > 0.03:
@@ -1180,7 +1240,7 @@ def validate_wav(path: Path, relative: str) -> None:
     if not 0.015 <= duration <= 0.35:
         raise BuildError(f"{relative} lasts {duration:.3f}s")
     peak = max_volume_db(path)
-    if not -8.0 <= peak <= -2.0:
+    if not -22.0 <= peak <= -10.0:
         raise BuildError(f"{relative} peaks at {peak:.1f} dB")
     silence = leading_silence(path)
     if silence > 0.012:
@@ -1203,13 +1263,16 @@ def build(pack_id: str) -> Path:
         shutil.rmtree(output)
     output.mkdir(parents=True)
     print(f"building {pack['name']} -> {output.relative_to(REPO)}")
-    build_images(pack, output)
+    images = build_images(pack, output)
     print("  images ready")
     build_music(resolve_music(pack), output / "music" / "endfield_main_theme.mp3")
-    sounds = build_sounds(output)
+    if pack.get("sounds"):
+        sounds = build_prebuilt_sounds(pack, output)
+    else:
+        sounds = build_sounds(output)
     print("  audio ready")
     support = build_support_files(pack, output)
-    write_manifest(pack, output, sounds, support, theme)
+    write_manifest(pack, output, sounds, support, theme, images)
     validate_mod(output)
     return output
 

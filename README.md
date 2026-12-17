@@ -22,10 +22,10 @@ Im Mods-Panel suchst du dir pro Bereich aus, ob dieser Mod dafür zuständig ist
 | Bereich | Was du hörst oder siehst |
 | --- | --- |
 | Theme | Dunkel: Tactical Yellow auf einem blauschwarzen Grund. Hell: dasselbe Gelb auf hellem Industrie-Grau. |
-| Wallpaper | Nacht über der Talos-II-Anlage, und eine helle, diesige Variante derselben Ansicht. |
+| Wallpaper | Dieselbe Tageslicht-Aufnahme der Talos-II-Anlage für Hell und Dunkel. |
 | Hintergrundmusik | Das Site-Theme, als Schleife. Unter `opera://settings/background_music_settings` den Mod als Quelle wählen und die Musik einschalten. |
-| Browser-Sounds | Klicks, Tabs, Schalter, Limiter und Level-Up aus den zwölf UI-Sounds der Site. |
-| Tastatur-Sounds | Kurze Klicks für Buchstaben, Leertaste, Enter und Rücktaste. |
+| Browser-Sounds | Die zwölf UI-Sounds der Site, leiser und weicher gemischt. |
+| Tastatur-Sounds | Ein einzelner leiser Buchstabenklick, plus eigene leise Sounds für Leertaste, Enter und Rücktaste. |
 | Shader | **Tactical HUD** (langsam wandernder Sweep) oder **Tactical Visor** (dasselbe, still, sparsamer für die GPU). Nur ein Shader ist gleichzeitig aktiv. |
 | Web-Modding | Gelbe Markierungen auf Google, YouTube, GitHub, Discord und X, ohne das Layout der Seiten zu verschieben. |
 | App-Icon | Das Endfield-Zeichen. Unter `opera://configure/mods/interface/app_icon` auswählen und Opera GX neu starten. |

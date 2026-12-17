@@ -1,10 +1,10 @@
 {
   "name": "Arknights: Endfield — Official Edition",
-  "description": "Fan-made Opera GX mod of the official Arknights: Endfield site. Tactical yellow on obsidian, Talos-II wallpapers, site UI sounds, and the main theme. Personal use.",
+  "description": "Fan-made Opera GX mod of the official Arknights: Endfield site. Tactical yellow on obsidian, the Talos-II daylight plate, site UI sounds, and the main theme. Personal use.",
   "developer": {
     "name": "Endfield GX"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "manifest_version": 3,
   "icons": {
     "128": "icons/icon_128.png",
@@ -50,7 +50,7 @@
               "sound/hover.mp3"
             ],
             "HOVER_UP": [
-              "sound/hover_up.mp3"
+              "sound/hover.mp3"
             ],
             "IMPORTANT_CLICK": [
               "sound/important_click.mp3"
@@ -65,13 +65,13 @@
               "sound/limiter_on.mp3"
             ],
             "SWITCH_TOGGLE": [
-              "sound/switch_toggle.mp3"
+              "sound/switch.mp3"
             ],
             "TAB_CLOSE": [
-              "sound/tab_close.mp3"
+              "sound/close_tab.mp3"
             ],
             "TAB_INSERT": [
-              "sound/tab_insert.mp3"
+              "sound/new_tab.mp3"
             ],
             "TAB_SLASH": [
               "sound/tab_slash.mp3"
@@ -91,9 +91,7 @@
               "keyboard/enter.wav"
             ],
             "TYPING_LETTER": [
-              "keyboard/letter_1.wav",
-              "keyboard/letter_2.wav",
-              "keyboard/letter_3.wav"
+              "keyboard/letter_1.wav"
             ],
             "TYPING_SPACE": [
               "keyboard/space.wav"
@@ -220,10 +218,10 @@
           "id": "talos_ii",
           "name": "Talos-II",
           "dark": {
-            "image": "wallpaper/dark.jpg",
+            "image": "wallpaper/wallpaper_endfield.jpg",
             "speeddial_position": "top",
-            "text_color": "#FFFFFF",
-            "text_shadow": "#0F1015",
+            "text_color": "#131419",
+            "text_shadow": "#FFFFFF",
             "ui_settings": {
               "background_blur": 0,
               "background_opacity": 0,
@@ -233,7 +231,7 @@
             }
           },
           "light": {
-            "image": "wallpaper/light.jpg",
+            "image": "wallpaper/wallpaper_endfield.jpg",
             "speeddial_position": "top",
             "text_color": "#131419",
             "text_shadow": "#FFFFFF",
