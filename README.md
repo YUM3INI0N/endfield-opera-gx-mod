@@ -57,7 +57,7 @@ python3 tools/build_mod.py official
 
 Dafür müssen `ffmpeg` und `ffprobe` installiert sein. Das Skript schreibt den entpackten Mod und prüft danach:
 
-- `manifest.json` ist gültiges JSON, Manifest v3, `schema_version` 1
+- `manifest.json` ist gültiges JSON, Manifest v3, `schema_version` 2 (App-Icon, Musik, Sounds, Theme, Wallpaper, Shader und Web-Modding als benannte Listen)
 - Theme-Farben sind ganze HSL-Zahlen in dem Bereich, den Opera GX lädt
 - jede Datei, die das Manifest nennt, liegt am angegebenen Pfad
 - Wallpaper sind JPG und mindestens 1920×1080

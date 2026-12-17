@@ -44,6 +44,8 @@ Opera GX nimmt nur ganze Zahlen. Hue 0–360, Sättigung 0–100. Die Helligkeit
 
 Lass `shaders` und die Sounds weg, wenn der Charakter die gemeinsame Endfield-Basis behalten soll. `"inherits"` steuert genau das.
 
+Das Bau-Skript schreibt `schema_version` 2. Opera GX verlangt diese Version, sobald ein Mod ein App-Icon hat, und erwartet dann Listen mit `id` und `name` für Musik, Sounds, Theme, Wallpaper, Shader und Web-Modding (`page_styles`). Die `manifest.json` im Ausgabeordner nicht von Hand auf Schema 1 zurücksetzen.
+
 ## 4. Bauen und laden
 
 Aus dem Repository-Stamm:
